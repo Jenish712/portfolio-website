@@ -66,25 +66,39 @@ export function Admin() {
   const envConfigured = Boolean(ADMIN_ID) && Boolean(ADMIN_KEY);
   const apiConfigured = Boolean(process.env.REACT_APP_API_URL);
 
+  const canLogin = envConfigured || apiConfigured;
+
   const tryLogin = async (e) => {
     e.preventDefault();
-    if (!envConfigured) return;
-    const ok = id === ADMIN_ID && pass === ADMIN_KEY;
-    if (!ok) {
-      alert("Invalid credentials");
-      return;
-    }
-    // If backend API is configured, perform login to obtain JWT
+    if (!canLogin) return;
+
+    // If backend API is configured, PRIORITIZE server-side login
+    // This avoids needing local secrets (REACT_APP_ADMIN_KEY) in the bundle
     if (apiConfigured) {
       try {
         const { token } = await api.login(id, pass);
         setToken(token);
         try { sessionStorage.setItem("admin_token", token); } catch {}
+        setAuthed(true);
+        setId("");
+        setPass("");
+        try { sessionStorage.setItem("admin_ok", "1"); } catch {}
       } catch (err) {
         console.error(err);
-        alert("Backend login failed. Check API server.");
-        return;
+        alert("Backend login failed: " + (err.message || "Check API server."));
       }
+      return;
+    }
+
+    // Fallback to local mode (insecure if secrets are leaked in bundle)
+    if (!envConfigured) {
+      alert("Admin not configured");
+      return;
+    }
+    const ok = id === ADMIN_ID && pass === ADMIN_KEY;
+    if (!ok) {
+      alert("Invalid credentials");
+      return;
     }
     setAuthed(true);
     setId("");
@@ -241,11 +255,19 @@ export function Admin() {
             </p>
           </CardHeader>
           <CardContent>
-            {!envConfigured && (
+            {!canLogin && (
               <div className="mb-4 p-3 rounded-lg border border-amber-500/20 bg-amber-500/5">
                 <div className="text-sm text-amber-400 font-medium">⚠️ Configuration Required</div>
                 <div className="text-xs text-amber-400/80 mt-1">
-                  Set REACT_APP_ADMIN_ID and REACT_APP_ADMIN_KEY in your .env file and rebuild.
+                  Set REACT_APP_API_URL (recommended) or REACT_APP_ADMIN_ID/KEY in your .env file.
+                </div>
+              </div>
+            )}
+            {envConfigured && !apiConfigured && (
+              <div className="mb-4 p-3 rounded-lg border border-red-500/20 bg-red-500/5">
+                <div className="text-sm text-red-400 font-medium">⚠️ Insecure Local Mode</div>
+                <div className="text-xs text-red-400/80 mt-1">
+                  Using local secrets leaks credentials in the build. Please use a backend API.
                 </div>
               </div>
             )}
@@ -284,7 +306,7 @@ export function Admin() {
               </div>
               <Button 
                 type="submit" 
-                disabled={!envConfigured || !id.trim() || !pass.trim()} 
+                disabled={!canLogin || !id.trim() || !pass.trim()}
                 className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-medium py-2.5 shadow-lg"
               >
                 <Lock className="h-4 w-4 mr-2" />
@@ -726,15 +748,22 @@ export function Admin() {
           </div>
         )}
 
-        <div className="mt-8 p-4 rounded-lg border border-emerald-800/30 bg-neutral-900/40">
-          <div className="text-xs text-center text-muted-foreground">
-            🔒 Admin access is client-side only for demo purposes. Use a real backend for production security.
+        {envConfigured && !apiConfigured && (
+          <div className="mt-8 p-4 rounded-lg border border-red-500/30 bg-red-500/5">
+             <div className="flex items-center gap-2 mb-1 text-red-400 font-medium">
+                <Shield className="h-4 w-4" />
+                Security Warning
+             </div>
+            <div className="text-xs text-red-300/80">
+              Admin access is currently using client-side validation which is insecure.
+              The password (REACT_APP_ADMIN_KEY) is embedded in the build.
+              Please configure REACT_APP_API_URL to use server-side authentication.
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
 }
 
 export default Admin;
-
