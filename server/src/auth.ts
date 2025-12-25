@@ -14,7 +14,15 @@ export function requireAuth(roles: Role[] = ['viewer']) {
     if (!header?.startsWith('Bearer ')) return res.status(401).json({ message: 'Unauthorized' });
     const token = header.slice(7);
     try {
-      const payload = jwt.verify(token, process.env.JWT_SECRET || 'dev_secret') as AuthUser;
+      const isProd = process.env.NODE_ENV === 'production';
+      const jwtSecret = process.env.JWT_SECRET || (isProd ? undefined : 'dev_secret');
+
+      if (!jwtSecret) {
+        console.error('Missing JWT_SECRET in production auth middleware');
+        return res.status(500).json({ message: 'Internal Server Error' });
+      }
+
+      const payload = jwt.verify(token, jwtSecret) as AuthUser;
       (req as any).user = payload;
       if (!roles.includes(payload.role)) return res.status(403).json({ message: 'Forbidden' });
       next();
