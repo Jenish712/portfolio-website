@@ -30,10 +30,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Admin can log out from any admin page
   4. Database connection works with Prisma and contains migrated existing data
   5. Dark/light theme toggle works and respects system preference
-**Plans**: TBD
+**Plans**: 5 plans in 4 waves
 
 Plans:
-- [ ] TBD during plan-phase
+- [ ] 01-01-PLAN.md - Initialize Next.js 14.2.x with TypeScript, Tailwind, App Router
+- [ ] 01-02-PLAN.md - Prisma schema with User, Project, Experience, Skill, About models
+- [ ] 01-03-PLAN.md - Theme system with next-themes, system preference, smooth transitions
+- [ ] 01-04-PLAN.md - NextAuth.js authentication with middleware + DAL pattern
+- [ ] 01-05-PLAN.md - Database seeding and admin dashboard with logout
 
 ### Phase 2: Content Showcase
 **Goal**: Visitors can view all portfolio content with proper SEO and responsive design
@@ -105,11 +109,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Security | 0/TBD | Not started | - |
+| 1. Foundation & Security | 0/5 | Planned | - |
 | 2. Content Showcase | 0/TBD | Not started | - |
 | 3. Admin CMS | 0/TBD | Not started | - |
 | 4. Animations & Polish | 0/TBD | Not started | - |
@@ -117,4 +121,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 ---
 *Roadmap created: 2026-01-24*
-*Last updated: 2026-01-24 after roadmap creation*
+*Last updated: 2026-01-24 after Phase 1 planning*
