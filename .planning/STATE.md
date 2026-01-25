@@ -52,7 +52,10 @@ Recent decisions affecting current work:
 **From 01-02 (Prisma Schema):**
 - Using Prisma 7.3.0 with new config pattern (prisma.config.ts instead of url in schema)
 - Defined comprehensive schema covering User, About, Social, Skill, Experience, Project models
-- Created singleton Prisma client pattern in lib/db.ts
+- Created singleton Prisma client pattern in lib/db.ts to prevent connection exhaustion
+- Used Prisma Accelerate connection string format for connection pooling
+- Stored nested data (bullets, items, tech, tags) as JSON fields for flexibility
+- Added featured boolean to Project model for homepage showcase filtering
 
 **From 01-03 (Theme System):**
 - Used next-themes for zero-flash dark mode with system preference detection
@@ -84,10 +87,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25 03:21:17 UTC
-Stopped at: Completed 01-03-PLAN.md (Theme System)
+Last session: 2026-01-25 16:57:24 UTC
+Stopped at: Created 01-02-SUMMARY.md (Prisma Schema documentation)
 Resume file: None
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-25 after completing 01-03-PLAN.md*
+*Last updated: 2026-01-25 after creating 01-02-SUMMARY.md*
