@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 1 of 5 (Foundation & Security)
-Plan: 3 of 5 complete (01-01 Next.js, 01-02 Prisma, 01-03 Theme System)
+Plan: 4 of 5 complete (01-01 Next.js, 01-02 Prisma, 01-03 Theme, 01-04 Auth)
 Status: In progress
-Last activity: 2026-01-25 - Completed 01-03-PLAN.md (Theme System)
+Last activity: 2026-01-25 - Completed 01-04-PLAN.md (NextAuth Authentication with DAL)
 
-Progress: [███░░░░░░░] 30%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
+- Total plans completed: 4
 - Average duration: 6 min
-- Total execution time: 0.3 hours
+- Total execution time: 0.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation-security | 3 | 18 min | 6 min |
+| 01-foundation-security | 4 | 24 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 6min, 6min, 6min
-- Trend: Consistent 6-minute execution time
+- Last 5 plans: 6min, 6min, 6min, 6min
+- Trend: Consistent 6-minute execution time (excellent velocity)
 
 *Updated after each plan completion*
 
@@ -63,6 +63,13 @@ Recent decisions affecting current work:
 - Applied global transitions to background-color, border-color, color, fill, stroke
 - Used mounted state pattern in ThemeToggle to prevent hydration mismatch
 
+**From 01-04 (NextAuth Authentication with DAL):**
+- Used credentials provider instead of OAuth for single-user admin (simpler setup, no external dependencies)
+- Implemented DAL pattern from day one for CVE-2025-29927 mitigation (middleware alone is insufficient)
+- JWT session strategy with 30-day expiry (no database session storage needed for single user)
+- server-only import in DAL prevents accidental client bundling of auth logic
+- React cache() for getCurrentUser/verifySession to deduplicate per-request
+
 **Earlier decisions:**
 - Next.js over Astro: Need full-stack framework with API routes for admin panel, better animation support
 - Keep Prisma + PostgreSQL: Already working, proven, no need to migrate data layer
@@ -76,9 +83,14 @@ None yet.
 ### Blockers/Concerns
 
 **Phase 1 considerations (from research):**
-- CVE-2025-29927 middleware bypass vulnerability requires Data Access Layer (DAL) pattern from day one
+- ✅ CVE-2025-29927 MITIGATED: DAL pattern implemented in 01-04 with verifySession() as security boundary
 - Lock versions at Next.js 14.2.x + React 18.3.0 until Framer Motion React 19 support
-- Use Prisma singleton pattern to prevent connection exhaustion
+- ✅ Prisma singleton pattern established in 01-02 (lib/db.ts)
+
+**Phase 1 next (01-05):**
+- Need to create /login page for admin authentication
+- Need to seed database with initial admin user for testing
+- Admin dashboard will use DAL functions from 01-04
 
 **Phase 4 considerations (from research):**
 - Animation implementation with App Router may need research-phase if complex issues arise
@@ -87,10 +99,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25 16:57:24 UTC
-Stopped at: Created 01-02-SUMMARY.md (Prisma Schema documentation)
+Last session: 2026-01-25 17:07:33 UTC
+Stopped at: Completed 01-04-PLAN.md (NextAuth Authentication with DAL)
 Resume file: None
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-25 after creating 01-02-SUMMARY.md*
+*Last updated: 2026-01-25 after completing 01-04-PLAN.md*
