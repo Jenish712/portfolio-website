@@ -11,8 +11,8 @@
 - [ ] **PERF-02**: Lighthouse score 95+ across all metrics
 - [ ] **PERF-03**: Responsive design works on mobile, tablet, and desktop (320px to 4K)
 - [ ] **PERF-04**: WCAG 2.2 AA accessibility compliance (screen readers, keyboard navigation)
-- [ ] **PERF-05**: Dark/light theme toggle with system preference detection
-- [ ] **PERF-06**: Image optimization with next/image and Sharp processing
+- [x] **PERF-05**: Dark/light theme toggle with system preference detection
+- [x] **PERF-06**: Image optimization with next/image and Sharp processing
 - [ ] **PERF-07**: Core Web Vitals optimization (LCP, FID, CLS)
 
 ### Content Showcase
@@ -39,11 +39,11 @@
 
 ### Authentication & Security
 
-- [ ] **AUTH-01**: Secure admin login with credentials
-- [ ] **AUTH-02**: Session management with Auth.js
-- [ ] **AUTH-03**: Protected admin routes with middleware
-- [ ] **AUTH-04**: Data Access Layer (DAL) pattern for authorization
-- [ ] **AUTH-05**: Logout functionality
+- [x] **AUTH-01**: Secure admin login with credentials
+- [x] **AUTH-02**: Session management with Auth.js
+- [x] **AUTH-03**: Protected admin routes with middleware
+- [x] **AUTH-04**: Data Access Layer (DAL) pattern for authorization
+- [x] **AUTH-05**: Logout functionality
 
 ### Admin CMS
 
@@ -65,10 +65,10 @@
 
 ### Database & Migration
 
-- [ ] **DATA-01**: Prisma schema for projects, experience, skills, about
-- [ ] **DATA-02**: Database migrations from existing structure
-- [ ] **DATA-03**: Data seeding with existing portfolio content
-- [ ] **DATA-04**: Prisma singleton pattern to prevent connection issues
+- [x] **DATA-01**: Prisma schema for projects, experience, skills, about
+- [x] **DATA-02**: Database migrations from existing structure
+- [x] **DATA-03**: Data seeding with existing portfolio content
+- [x] **DATA-04**: Prisma singleton pattern to prevent connection issues
 
 ### Deployment
 
@@ -109,8 +109,8 @@
 | PERF-02 | Phase 2 | Pending |
 | PERF-03 | Phase 2 | Pending |
 | PERF-04 | Phase 2 | Pending |
-| PERF-05 | Phase 1 | Pending |
-| PERF-06 | Phase 1 | Pending |
+| PERF-05 | Phase 1 | Complete |
+| PERF-06 | Phase 1 | Complete |
 | PERF-07 | Phase 2 | Pending |
 | CONT-01 | Phase 2 | Pending |
 | CONT-02 | Phase 2 | Pending |
@@ -128,11 +128,11 @@
 | ANIM-06 | Phase 4 | Pending |
 | ANIM-07 | Phase 4 | Pending |
 | ANIM-08 | Phase 4 | Pending |
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
-| AUTH-04 | Phase 1 | Pending |
-| AUTH-05 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
+| AUTH-02 | Phase 1 | Complete |
+| AUTH-03 | Phase 1 | Complete |
+| AUTH-04 | Phase 1 | Complete |
+| AUTH-05 | Phase 1 | Complete |
 | ADMIN-01 | Phase 3 | Pending |
 | ADMIN-02 | Phase 3 | Pending |
 | ADMIN-03 | Phase 3 | Pending |
@@ -148,10 +148,10 @@
 | ADMIN-13 | Phase 3 | Pending |
 | ADMIN-14 | Phase 3 | Pending |
 | ADMIN-15 | Phase 3 | Pending |
-| DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
+| DATA-02 | Phase 1 | Complete |
+| DATA-03 | Phase 1 | Complete |
+| DATA-04 | Phase 1 | Complete |
 | DEPLOY-01 | Phase 5 | Pending |
 | DEPLOY-02 | Phase 5 | Pending |
 | DEPLOY-03 | Phase 5 | Pending |
@@ -164,4 +164,4 @@
 
 ---
 *Requirements defined: 2026-01-24*
-*Last updated: 2026-01-24 after roadmap creation*
+*Last updated: 2026-01-25 after Phase 1 completion*
