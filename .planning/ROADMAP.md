@@ -52,10 +52,16 @@ Plans:
   6. Site loads in under 2 seconds on 3G connection
   7. Site works perfectly on mobile (320px), tablet, and desktop (4K)
   8. Site passes WCAG 2.2 AA accessibility (keyboard navigation, screen readers work)
-**Plans**: TBD
+**Plans**: 7 plans in 3 waves
 
 Plans:
-- [ ] TBD during plan-phase
+- [ ] 02-01-PLAN.md - Shared layout foundation (navigation, footer, accessibility)
+- [ ] 02-02-PLAN.md - Homepage with hero section and featured projects
+- [ ] 02-03-PLAN.md - Projects listing page with category filtering
+- [ ] 02-04-PLAN.md - Project detail page with syntax highlighting
+- [ ] 02-05-PLAN.md - About page with sidebar navigation and scroll spy
+- [ ] 02-06-PLAN.md - Contact page with form and email delivery
+- [ ] 02-07-PLAN.md - Accessibility and performance verification
 
 ### Phase 3: Admin CMS
 **Goal**: Admin can manage all portfolio content without touching code
@@ -113,12 +119,12 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Security | 5/5 | ✓ Complete | 2026-01-25 |
-| 2. Content Showcase | 0/TBD | Not started | - |
+| 1. Foundation & Security | 5/5 | Complete | 2026-01-25 |
+| 2. Content Showcase | 0/7 | Planned | - |
 | 3. Admin CMS | 0/TBD | Not started | - |
 | 4. Animations & Polish | 0/TBD | Not started | - |
 | 5. Deployment & Optimization | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-24*
-*Last updated: 2026-01-25 after Phase 1 execution*
+*Last updated: 2026-01-25 after Phase 2 planning*
