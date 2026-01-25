@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 1 of 5 (Foundation & Security)
-Plan: 0 of TBD (ready to plan)
-Status: Ready to plan
-Last activity: 2026-01-24 - Roadmap created with 5 phases covering all 47 v1 requirements
+Plan: 1 of 4 complete (01-01 Next.js initialization)
+Status: In progress
+Last activity: 2026-01-24 - Completed 01-01-PLAN.md (Next.js 14.2 with App Router)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: N/A
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 6 min
+- Total execution time: 0.1 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation-security | 1 | 6 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: N/A
-- Trend: N/A
+- Last 5 plans: 6min
+- Trend: First plan completed
 
 *Updated after each plan completion*
 
@@ -42,6 +42,14 @@ Progress: [░░░░░░░░░░] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+**From 01-01 (Next.js Foundation):**
+- Locked Next.js to 14.2.35 for security patch (CVE-2025-29927)
+- Locked React to 18.3.0 for Framer Motion compatibility
+- Used App Router (not Pages Router) for modern Next.js patterns
+- Configured dark mode with 'class' strategy for next-themes compatibility
+- Renamed src/ to src-old-cra to preserve reference while preventing Next.js from processing old CRA code
+
+**Earlier decisions:**
 - Next.js over Astro: Need full-stack framework with API routes for admin panel, better animation support
 - Keep Prisma + PostgreSQL: Already working, proven, no need to migrate data layer
 - Single-user admin: Only one person managing content, no collaboration needed
@@ -65,10 +73,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-24
-Stopped at: Roadmap created, ready to begin Phase 1 planning
+Last session: 2026-01-24 22:06:03 UTC
+Stopped at: Completed 01-01-PLAN.md (Next.js initialization)
 Resume file: None
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-24 after roadmap creation*
+*Last updated: 2026-01-24 after completing 01-01-PLAN.md*
