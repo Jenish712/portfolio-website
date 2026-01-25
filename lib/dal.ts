@@ -69,7 +69,7 @@ export const verifySession = cache(async () => {
  */
 export async function getAdminStats() {
   // Verify authentication BEFORE accessing data
-  await verifySession();
+  const user = await verifySession();
 
   const [
     totalProjects,
@@ -86,11 +86,16 @@ export async function getAdminStats() {
   ]);
 
   return {
-    totalProjects,
+    user: {
+      email: user.email ?? '',
+      name: user.name ?? null,
+    },
+    projects: totalProjects,
+    skills: totalSkills,
+    experiences: totalExperiences,
+    // Additional stats for future use
     publishedProjects,
     draftProjects,
-    totalSkills,
-    totalExperiences,
   };
 }
 
