@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 1 of 5 (Foundation & Security)
-Plan: 1 of 4 complete (01-01 Next.js initialization)
+Plan: 3 of 5 complete (01-01 Next.js, 01-02 Prisma, 01-03 Theme System)
 Status: In progress
-Last activity: 2026-01-24 - Completed 01-01-PLAN.md (Next.js 14.2 with App Router)
+Last activity: 2026-01-25 - Completed 01-03-PLAN.md (Theme System)
 
-Progress: [█░░░░░░░░░] 10%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
+- Total plans completed: 3
 - Average duration: 6 min
-- Total execution time: 0.1 hours
+- Total execution time: 0.3 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation-security | 1 | 6 min | 6 min |
+| 01-foundation-security | 3 | 18 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 6min
-- Trend: First plan completed
+- Last 5 plans: 6min, 6min, 6min
+- Trend: Consistent 6-minute execution time
 
 *Updated after each plan completion*
 
@@ -48,6 +48,17 @@ Recent decisions affecting current work:
 - Used App Router (not Pages Router) for modern Next.js patterns
 - Configured dark mode with 'class' strategy for next-themes compatibility
 - Renamed src/ to src-old-cra to preserve reference while preventing Next.js from processing old CRA code
+
+**From 01-02 (Prisma Schema):**
+- Using Prisma 7.3.0 with new config pattern (prisma.config.ts instead of url in schema)
+- Defined comprehensive schema covering User, About, Social, Skill, Experience, Project models
+- Created singleton Prisma client pattern in lib/db.ts
+
+**From 01-03 (Theme System):**
+- Used next-themes for zero-flash dark mode with system preference detection
+- Set disableTransitionOnChange=false to enable smooth 150ms CSS transitions
+- Applied global transitions to background-color, border-color, color, fill, stroke
+- Used mounted state pattern in ThemeToggle to prevent hydration mismatch
 
 **Earlier decisions:**
 - Next.js over Astro: Need full-stack framework with API routes for admin panel, better animation support
@@ -73,10 +84,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-24 22:06:03 UTC
-Stopped at: Completed 01-01-PLAN.md (Next.js initialization)
+Last session: 2026-01-25 03:21:17 UTC
+Stopped at: Completed 01-03-PLAN.md (Theme System)
 Resume file: None
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-24 after completing 01-01-PLAN.md*
+*Last updated: 2026-01-25 after completing 01-03-PLAN.md*
