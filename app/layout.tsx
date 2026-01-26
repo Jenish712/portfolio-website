@@ -6,8 +6,29 @@ import { Providers } from "./providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Jenish Gajera - Portfolio",
-  description: "Personal portfolio website showcasing projects, skills, and experience in software development.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  title: {
+    default: 'Jenish Gajera - Portfolio',
+    template: '%s | Jenish Gajera',
+  },
+  description: 'Personal portfolio showcasing software development projects, skills, and experience.',
+  openGraph: {
+    title: 'Jenish Gajera - Portfolio',
+    description: 'Personal portfolio showcasing software development projects, skills, and experience.',
+    url: '/',
+    siteName: 'Jenish Gajera Portfolio',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Jenish Gajera - Portfolio',
+    description: 'Personal portfolio showcasing software development projects, skills, and experience.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
