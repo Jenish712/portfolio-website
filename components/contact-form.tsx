@@ -1,10 +1,11 @@
 'use client'
 
-import { useActionState, useEffect, useState } from 'react'
+import { useEffect, useState, useTransition } from 'react'
 import { submitContactForm, ContactFormState } from '@/app/actions/contact'
 
 export function ContactForm() {
-  const [state, formAction, pending] = useActionState<ContactFormState, FormData>(submitContactForm, null)
+  const [state, setState] = useState<ContactFormState>(null)
+  const [pending, startTransition] = useTransition()
   const [timestamp, setTimestamp] = useState<number>()
 
   useEffect(() => {
@@ -22,8 +23,18 @@ export function ContactForm() {
     )
   }
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const formData = new FormData(e.currentTarget)
+
+    startTransition(async () => {
+      const result = await submitContactForm(state, formData)
+      setState(result)
+    })
+  }
+
   return (
-    <form action={formAction} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {/* Honeypot - hidden from users */}
       <input
         type="text"
