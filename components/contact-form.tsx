@@ -14,7 +14,7 @@ export function ContactForm() {
 
   if (state?.success) {
     return (
-      <div className="p-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+      <div className="p-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg" role="alert">
         <h2 className="text-lg font-semibold text-green-900 dark:text-green-100 mb-2">
           Message Sent!
         </h2>
@@ -62,7 +62,7 @@ export function ContactForm() {
           aria-invalid={state?.errors?.name ? 'true' : undefined}
         />
         {state?.errors?.name && (
-          <p id="name-error" className="mt-1 text-sm text-destructive">
+          <p id="name-error" className="mt-1 text-sm text-destructive" role="alert">
             {state.errors.name[0]}
           </p>
         )}
@@ -83,7 +83,7 @@ export function ContactForm() {
           aria-invalid={state?.errors?.email ? 'true' : undefined}
         />
         {state?.errors?.email && (
-          <p id="email-error" className="mt-1 text-sm text-destructive">
+          <p id="email-error" className="mt-1 text-sm text-destructive" role="alert">
             {state.errors.email[0]}
           </p>
         )}
@@ -105,7 +105,7 @@ export function ContactForm() {
           aria-invalid={state?.errors?.subject ? 'true' : undefined}
         />
         {state?.errors?.subject && (
-          <p id="subject-error" className="mt-1 text-sm text-destructive">
+          <p id="subject-error" className="mt-1 text-sm text-destructive" role="alert">
             {state.errors.subject[0]}
           </p>
         )}
@@ -127,7 +127,7 @@ export function ContactForm() {
           aria-invalid={state?.errors?.message ? 'true' : undefined}
         />
         {state?.errors?.message && (
-          <p id="message-error" className="mt-1 text-sm text-destructive">
+          <p id="message-error" className="mt-1 text-sm text-destructive" role="alert">
             {state.errors.message[0]}
           </p>
         )}
@@ -135,7 +135,7 @@ export function ContactForm() {
 
       {/* Global error message */}
       {state?.message && !state.success && (
-        <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
+        <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg" role="alert">
           <p className="text-sm text-destructive">{state.message}</p>
         </div>
       )}

@@ -31,7 +31,7 @@ export async function Footer() {
                   aria-label={social.label}
                   className="p-2 rounded-md hover:bg-accent transition-colors"
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
               )
             })}
