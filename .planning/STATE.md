@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-01-24)
 
 **Core value:** Visitors experience a polished, modern portfolio with smooth interactions, while the owner can effortlessly update all content through an admin interface.
-**Current focus:** Phase 1 - Foundation & Security
+**Current focus:** Phase 2 - Content Showcase
 
 ## Current Position
 
-Phase: 1 of 5 (Foundation & Security)
-Plan: 5 of 5 complete (01-01 Next.js, 01-02 Prisma, 01-03 Theme, 01-04 Auth, 01-05 Seed+Dashboard)
-Status: Phase 1 COMPLETE
-Last activity: 2026-01-25 - Completed 01-05-PLAN.md (Database Seeding and Admin Dashboard)
+Phase: 2 of 5 (Content Showcase)
+Plan: 1 of 5 complete (02-01 Shared Layout)
+Status: In progress
+Last activity: 2026-01-25 - Completed 02-01-PLAN.md (Shared Layout Foundation)
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 60%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 5 min
-- Total execution time: 0.43 hours
+- Total plans completed: 6
+- Average duration: 6 min
+- Total execution time: 0.55 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation-security | 5 | 26 min | 5 min |
+| 02-content-showcase | 1 | 7 min | 7 min |
 
 **Recent Trend:**
-- Last 5 plans: 6min, 6min, 6min, 6min, 2min
-- Trend: Excellent velocity, final plan optimized (2min with user checkpoint approval)
+- Last 5 plans: 6min, 6min, 6min, 2min, 7min
+- Trend: Consistent velocity, Phase 2 started with solid pace
 
 *Updated after each plan completion*
 
@@ -78,6 +79,14 @@ Recent decisions affecting current work:
 - SessionProvider wraps app in providers.tsx for next-auth/react hooks
 - Default admin credentials: admin@portfolio.local / admin123 (MUST change in production)
 
+**From 02-01 (Shared Layout Foundation):**
+- Use React cache() from 'react' (not next/cache) for query deduplication
+- Database queries in lib/queries/ with React cache() wrapper pattern
+- Split client interactivity (NavLinks) from server data fetching (Navigation, Footer)
+- Active link styling: text-primary + underline + aria-current="page"
+- Monospace font for tech aesthetic on nav links and logo
+- Route group (public) for public pages layout isolation
+
 **Earlier decisions:**
 - Next.js over Astro: Need full-stack framework with API routes for admin panel, better animation support
 - Keep Prisma + PostgreSQL: Already working, proven, no need to migrate data layer
@@ -108,10 +117,16 @@ None yet.
 - Prisma 7 upgrade deferred: requires research into accelerateUrl vs regular connection string
 - No urgency: Prisma 5 widely used and well-supported
 
-**Phase 2 readiness:**
-- Ready to build public portfolio pages consuming seeded data
-- Auth system complete and tested
-- Database populated with real content
+**Phase 2 progress:**
+- ✅ Public layout foundation complete (02-01)
+- ✅ Navigation with 4 links + theme toggle
+- ✅ Footer with social links from database
+- ✅ Skip link for WCAG 2.2 AA accessibility
+- ✅ Database query pattern established (React cache())
+- [ ] Homepage with hero + featured projects (02-02)
+- [ ] Projects list with filtering (02-03)
+- [ ] About page with sidebar navigation (02-04)
+- [ ] Contact page with form (02-05)
 
 **Phase 4 considerations (from research):**
 - Animation implementation with App Router may need research-phase if complex issues arise
@@ -120,11 +135,11 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25 17:28:48 UTC
-Stopped at: Completed 01-05-PLAN.md (Database Seeding and Admin Dashboard) - PHASE 1 COMPLETE
+Last session: 2026-01-26 03:17:43 UTC
+Stopped at: Completed 02-01-PLAN.md (Shared Layout Foundation)
 Resume file: None
-Next: Begin Phase 2 planning (Content Showcase) or start execution if plans exist
+Next: Continue Phase 2 execution (02-02 Homepage, 02-03 Projects, 02-04 About, 02-05 Contact)
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-25 after completing 01-05-PLAN.md - Phase 1 Foundation & Security COMPLETE*
+*Last updated: 2026-01-26 after completing 02-01-PLAN.md - Phase 2 Content Showcase in progress*
