@@ -86,3 +86,6 @@ jspm_packages/
 node_modules
 
 /lib/generated/prisma
+
+# Playwright MCP output
+.playwright-mcp/
