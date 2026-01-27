@@ -76,7 +76,7 @@ Plans:
 **Plans**: 1 plan in 1 wave
 
 Plans:
-- [ ] 02.1-01-PLAN.md - Configure Playwright MCP with Claude Code for visual verification
+- [x] 02.1-01-PLAN.md - Configure Playwright MCP with Claude Code for visual verification
 
 **Details:**
 This phase enables Claude to see and verify the UI/UX being built in real-time. Critical for Admin CMS development (Phase 3) where visual verification of forms, lists, and interactions is essential. Playwright MCP allows Claude to:
@@ -143,11 +143,11 @@ Phases execute in numeric order: 1 -> 2 -> 2.1 -> 3 -> 4 -> 5
 |-------|----------------|--------|-----------|
 | 1. Foundation & Security | 5/5 | Complete | 2026-01-25 |
 | 2. Content Showcase | 7/7 | Complete | 2026-01-26 |
-| 2.1 Playwright MCP Integration (INSERTED) | 0/1 | Planned | - |
+| 2.1 Playwright MCP Integration (INSERTED) | 1/1 | Complete | 2026-01-27 |
 | 3. Admin CMS | 0/TBD | Not started | - |
 | 4. Animations & Polish | 0/TBD | Not started | - |
 | 5. Deployment & Optimization | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-24*
-*Last updated: 2026-01-26 - Phase 2.1 planned (1 plan)*
+*Last updated: 2026-01-27 - Phase 2.1 complete*
