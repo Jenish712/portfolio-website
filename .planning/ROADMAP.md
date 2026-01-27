@@ -13,7 +13,8 @@ Transform the existing React portfolio into a modern Next.js application with pr
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Security** - Next.js project setup with authentication and database
-- [ ] **Phase 2: Content Showcase** - Public portfolio pages with all content types
+- [x] **Phase 2: Content Showcase** - Public portfolio pages with all content types
+- [ ] **Phase 2.1: Playwright MCP Integration (INSERTED)** - Visual UI verification tooling
 - [ ] **Phase 3: Admin CMS** - Complete content management system for all data types
 - [ ] **Phase 4: Animations & Polish** - Smooth interactions and professional animations
 - [ ] **Phase 5: Deployment & Optimization** - Production deployment with performance tuning
@@ -55,17 +56,38 @@ Plans:
 **Plans**: 7 plans in 3 waves
 
 Plans:
-- [ ] 02-01-PLAN.md - Shared layout foundation (navigation, footer, accessibility)
-- [ ] 02-02-PLAN.md - Homepage with hero section and featured projects
-- [ ] 02-03-PLAN.md - Projects listing page with category filtering
-- [ ] 02-04-PLAN.md - Project detail page with syntax highlighting
-- [ ] 02-05-PLAN.md - About page with sidebar navigation and scroll spy
-- [ ] 02-06-PLAN.md - Contact page with form and email delivery
-- [ ] 02-07-PLAN.md - Accessibility and performance verification
+- [x] 02-01-PLAN.md - Shared layout foundation (navigation, footer, accessibility)
+- [x] 02-02-PLAN.md - Homepage with hero section and featured projects
+- [x] 02-03-PLAN.md - Projects listing page with category filtering
+- [x] 02-04-PLAN.md - Project detail page with syntax highlighting
+- [x] 02-05-PLAN.md - About page with sidebar navigation and scroll spy
+- [x] 02-06-PLAN.md - Contact page with form and email delivery
+- [x] 02-07-PLAN.md - Accessibility and performance verification
+
+### Phase 2.1: Playwright MCP Integration (INSERTED)
+**Goal**: Integrate Playwright MCP to enable Claude to visually verify UI/UX during development
+**Depends on**: Phase 2
+**Success Criteria** (what must be TRUE):
+  1. Playwright MCP server is configured and running
+  2. Claude can launch browser and navigate to local dev server
+  3. Claude can take screenshots of pages to verify visual implementation
+  4. Claude can interact with UI elements (click, type, navigate) for testing
+  5. Integration works seamlessly during admin UI development workflow
+**Plans**: 1 plan in 1 wave
+
+Plans:
+- [ ] 02.1-01-PLAN.md - Configure Playwright MCP with Claude Code for visual verification
+
+**Details:**
+This phase enables Claude to see and verify the UI/UX being built in real-time. Critical for Admin CMS development (Phase 3) where visual verification of forms, lists, and interactions is essential. Playwright MCP allows Claude to:
+- Take screenshots to confirm visual design matches requirements
+- Test interactions (form submissions, button clicks, navigation)
+- Verify responsive design across viewport sizes
+- Catch visual bugs before user testing
 
 ### Phase 3: Admin CMS
 **Goal**: Admin can manage all portfolio content without touching code
-**Depends on**: Phase 2
+**Depends on**: Phase 2.1
 **Requirements**: ADMIN-01, ADMIN-02, ADMIN-03, ADMIN-04, ADMIN-05, ADMIN-06, ADMIN-07, ADMIN-08, ADMIN-09, ADMIN-10, ADMIN-11, ADMIN-12, ADMIN-13, ADMIN-14, ADMIN-15
 **Success Criteria** (what must be TRUE):
   1. Admin can access dashboard at /admin with overview statistics
@@ -115,16 +137,17 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
+Phases execute in numeric order: 1 -> 2 -> 2.1 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Security | 5/5 | Complete | 2026-01-25 |
 | 2. Content Showcase | 7/7 | Complete | 2026-01-26 |
+| 2.1 Playwright MCP Integration (INSERTED) | 0/1 | Planned | - |
 | 3. Admin CMS | 0/TBD | Not started | - |
 | 4. Animations & Polish | 0/TBD | Not started | - |
 | 5. Deployment & Optimization | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-24*
-*Last updated: 2026-01-26 after Phase 2 completion*
+*Last updated: 2026-01-26 - Phase 2.1 planned (1 plan)*
