@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Security** - Next.js project setup with authentication and database
 - [x] **Phase 2: Content Showcase** - Public portfolio pages with all content types
-- [ ] **Phase 2.1: Playwright MCP Integration (INSERTED)** - Visual UI verification tooling
+- [x] **Phase 2.1: Playwright MCP Integration (INSERTED)** - Visual UI verification tooling
 - [ ] **Phase 3: Admin CMS** - Complete content management system for all data types
 - [ ] **Phase 4: Animations & Polish** - Smooth interactions and professional animations
 - [ ] **Phase 5: Deployment & Optimization** - Production deployment with performance tuning
@@ -98,10 +98,16 @@ This phase enables Claude to see and verify the UI/UX being built in real-time. 
   6. Admin can save content as draft or publish immediately
   7. Admin sees validation errors when form data is invalid
   8. Changes made in admin panel appear immediately on public pages
-**Plans**: TBD
+**Plans**: 7 plans in 3 waves
 
 Plans:
-- [ ] TBD during plan-phase
+- [ ] 03-01-PLAN.md - Install dependencies, validation schemas, toast notifications
+- [ ] 03-02-PLAN.md - Projects list with filters, bulk actions, soft delete
+- [ ] 03-03-PLAN.md - Project create/edit form with image upload
+- [ ] 03-04-PLAN.md - Experience CRUD (list, create, edit, delete)
+- [ ] 03-05-PLAN.md - Skills with drag-drop reordering and inline editing
+- [ ] 03-06-PLAN.md - About section editor with TipTap rich text
+- [ ] 03-07-PLAN.md - Dashboard enhancement and soft delete purge endpoint
 
 ### Phase 4: Animations & Polish
 **Goal**: Portfolio feels smooth and professional with delightful interactions
@@ -144,10 +150,10 @@ Phases execute in numeric order: 1 -> 2 -> 2.1 -> 3 -> 4 -> 5
 | 1. Foundation & Security | 5/5 | Complete | 2026-01-25 |
 | 2. Content Showcase | 7/7 | Complete | 2026-01-26 |
 | 2.1 Playwright MCP Integration (INSERTED) | 1/1 | Complete | 2026-01-27 |
-| 3. Admin CMS | 0/TBD | Not started | - |
+| 3. Admin CMS | 0/7 | Ready to execute | - |
 | 4. Animations & Polish | 0/TBD | Not started | - |
 | 5. Deployment & Optimization | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-24*
-*Last updated: 2026-01-27 - Phase 2.1 complete*
+*Last updated: 2026-01-27 - Phase 3 planned*
