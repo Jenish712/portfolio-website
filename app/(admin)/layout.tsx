@@ -1,6 +1,7 @@
 import { verifySession } from '@/lib/dal'
 import { LogoutButton } from '@/components/logout-button'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { ToastProvider } from '@/components/admin/ui/toast-provider'
 import Link from 'next/link'
 
 export default async function AdminLayout({
@@ -45,6 +46,8 @@ export default async function AdminLayout({
       <main className="container mx-auto px-4 py-8">
         {children}
       </main>
+
+      <ToastProvider />
     </div>
   )
 }
