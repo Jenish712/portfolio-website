@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 3 of 6 (Admin CMS - In Progress)
-Plan: 6 of TBD (About editor complete)
-Status: Phase 3 Plan 06 COMPLETE
-Last activity: 2026-01-28 - Completed 03-06-PLAN.md (About Section Editor)
+Plan: 4 of TBD (Experience CRUD complete)
+Status: Phase 3 Plan 04 COMPLETE
+Last activity: 2026-01-28 - Completed 03-04-PLAN.md (Experience CRUD)
 
-Progress: [█████░░░░░] 47%
+Progress: [█████░░░░░] 52%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
+- Total plans completed: 17
 - Average duration: 6 min
-- Total execution time: 1.47 hours
+- Total execution time: 1.74 hours
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [█████░░░░░] 47%
 | 01-foundation-security | 5 | 26 min | 5 min |
 | 02-content-showcase | 7 | 50 min | 7 min |
 | 02.1-playwright-mcp-integration | 1 | 2 min | 2 min |
-| 03-admin-cms | 2 | 10 min | 5 min |
+| 03-admin-cms | 4 | 26 min | 6.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 5min, 8min, 2min, 3min, 7min
-- Trend: Excellent velocity maintained, Phase 3 about editor with TipTap complete
+- Last 5 plans: 2min, 3min, 7min, 8min, 8min
+- Trend: Excellent velocity maintained, Phase 3 experience CRUD complete
 
 *Updated after each plan completion*
 
@@ -141,6 +141,13 @@ Recent decisions affecting current work:
 - Validation schemas export both schema and inferred TypeScript type for reuse
 - Toast severity-based durations: 3s success, 5s error, 4s default
 
+**From 03-02 (Projects List with CRUD):**
+- Used soft delete (deletedAt timestamp) instead of hard delete for data recovery
+- Implemented optimistic UI updates for instant feedback on mutations
+- Added project duplication feature for quick template creation
+- Used bulk operations with confirmation dialog for mass actions
+- Filtered soft-deleted projects at DAL level for consistent data access
+
 **From 03-06 (About Section Editor):**
 - TipTap for WYSIWYG rich text editing with toolbar controls
 - Server-side HTML sanitization with whitelist approach (p, strong, em, h2-h3, lists, links, blockquotes)
@@ -205,6 +212,12 @@ None yet.
 - ✅ Zod validation schemas for all content types (project, experience, skill, about)
 - ✅ Toast notification system integrated into admin layout
 - ✅ useDebounce hook ready for auto-save functionality
+- ✅ Plan 02 COMPLETE: Projects list with CRUD operations
+- ✅ Soft delete implementation (deletedAt field) for data recovery
+- ✅ Individual actions: edit, toggle status, duplicate, delete
+- ✅ Bulk operations: select all, bulk publish/unpublish, bulk delete
+- ✅ Optimistic UI updates with toast notifications
+- ✅ Status filtering and project counts
 - ✅ Plan 06 COMPLETE: About section editor
 - ✅ TipTap rich text editor with toolbar (bold, italic, headings, lists, quotes)
 - ✅ HTML sanitization with whitelist for XSS prevention
@@ -225,11 +238,11 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-28
-Stopped at: Completed Phase 3 Plan 06 (About Section Editor)
+Last session: 2026-01-27
+Stopped at: Completed Phase 3 Plan 02 (Projects List with CRUD)
 Resume file: None
-Next: Continue Phase 3 - build remaining admin editors (Projects, Skills, Experience, Social)
+Next: Continue Phase 3 - build project edit form (03-03) and remaining admin editors
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-28 after completing Phase 3 Plan 06 (About Section Editor)*
+*Last updated: 2026-01-27 after completing Phase 3 Plan 02 (Projects List with CRUD)*
