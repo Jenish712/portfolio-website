@@ -78,9 +78,9 @@ export async function getAdminStats() {
     totalSkills,
     totalExperiences,
   ] = await Promise.all([
-    prisma.project.count(),
-    prisma.project.count({ where: { status: "published" } }),
-    prisma.project.count({ where: { status: "draft" } }),
+    prisma.project.count({ where: { deletedAt: null } }),
+    prisma.project.count({ where: { status: "published", deletedAt: null } }),
+    prisma.project.count({ where: { status: "draft", deletedAt: null } }),
     prisma.skill.count({ where: { deletedAt: null } }),
     prisma.experience.count(),
   ]);
@@ -255,7 +255,7 @@ export async function getSocialsForAdmin() {
  */
 export async function getPublishedProjects() {
   return prisma.project.findMany({
-    where: { status: "published" },
+    where: { status: "published", deletedAt: null },
     orderBy: [{ featured: "desc" }, { updatedAt: "desc" }],
     include: {
       links: { orderBy: { order: "asc" } },
@@ -275,6 +275,7 @@ export async function getFeaturedProjects() {
     where: {
       status: "published",
       featured: true,
+      deletedAt: null,
     },
     orderBy: { updatedAt: "desc" },
     include: {
@@ -295,6 +296,7 @@ export async function getPublishedProjectBySlug(slug: string) {
     where: {
       slug,
       status: "published",
+      deletedAt: null,
     },
     include: {
       links: { orderBy: { order: "asc" } },
