@@ -81,7 +81,7 @@ export async function getAdminStats() {
     prisma.project.count(),
     prisma.project.count({ where: { status: "published" } }),
     prisma.project.count({ where: { status: "draft" } }),
-    prisma.skill.count(),
+    prisma.skill.count({ where: { deletedAt: null } }),
     prisma.experience.count(),
   ]);
 
@@ -108,11 +108,36 @@ export async function getProjectsForAdmin() {
   await verifySession();
 
   return prisma.project.findMany({
+    where: { deletedAt: null },
     orderBy: [{ featured: "desc" }, { updatedAt: "desc" }],
     include: {
       links: { orderBy: { order: "asc" } },
       metrics: { orderBy: { order: "asc" } },
       gallery: { orderBy: { order: "asc" } },
+    },
+  });
+}
+
+/**
+ * Get single project by ID for admin (including drafts)
+ *
+ * Protected: Requires authentication
+ */
+export async function getProjectByIdForAdmin(id: string) {
+  await verifySession();
+
+  return prisma.project.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      links: { orderBy: { order: "asc" } },
+      metrics: { orderBy: { order: "asc" } },
+      gallery: { orderBy: { order: "asc" } },
+      sections: {
+        orderBy: { order: "asc" },
+        include: {
+          snippets: { orderBy: { order: "asc" } },
+        },
+      },
     },
   });
 }
@@ -125,8 +150,8 @@ export async function getProjectsForAdmin() {
 export async function getProjectBySlugForAdmin(slug: string) {
   await verifySession();
 
-  return prisma.project.findUnique({
-    where: { slug },
+  return prisma.project.findFirst({
+    where: { slug, deletedAt: null },
     include: {
       links: { orderBy: { order: "asc" } },
       metrics: { orderBy: { order: "asc" } },
@@ -174,7 +199,21 @@ export async function getSkillsForAdmin() {
   await verifySession();
 
   return prisma.skill.findMany({
+    where: { deletedAt: null },
     orderBy: { order: "asc" },
+  });
+}
+
+/**
+ * Get single skill by ID for admin editing
+ *
+ * Protected: Requires authentication
+ */
+export async function getSkillByIdForAdmin(id: string) {
+  await verifySession();
+
+  return prisma.skill.findFirst({
+    where: { id, deletedAt: null },
   });
 }
 
@@ -287,6 +326,7 @@ export async function getAbout() {
  */
 export async function getSkills() {
   return prisma.skill.findMany({
+    where: { deletedAt: null },
     orderBy: { order: "asc" },
   });
 }

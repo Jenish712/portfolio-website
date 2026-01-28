@@ -45,27 +45,29 @@ model Social {
 
 // Skills grouped by category
 model Skill {
-  id        String   @id @default(uuid())
-  group     String   // Category name (e.g., "Languages", "Protocols")
-  items     Json     @default("[]") // Array of skill strings
-  order     Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id        String    @id @default(uuid())
+  group     String    // Category name (e.g., "Languages", "Protocols")
+  items     Json      @default("[]") // Array of skill strings
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete timestamp
 
   @@index([order])
 }
 
 // Work experience entries
 model Experience {
-  id        String   @id @default(uuid())
+  id        String    @id @default(uuid())
   role      String
   org       String
   location  String?
-  period    String   // e.g., "Aug 2024 – Dec 2024"
-  bullets   Json     @default("[]") // Array of bullet points (can be nested)
-  order     Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  period    String    // e.g., "Aug 2024 – Dec 2024"
+  bullets   Json      @default("[]") // Array of bullet points (can be nested)
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete timestamp
 
   @@index([order])
 }
@@ -90,6 +92,7 @@ model Project {
   version         Int               @default(1)
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
+  deletedAt       DateTime?
   sections        DetailSection[]
   gallery         ProjectGallery[]
   links           ProjectLink[]
