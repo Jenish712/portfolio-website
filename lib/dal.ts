@@ -202,7 +202,6 @@ export async function getSkillsForAdmin() {
     where: { deletedAt: null },
     orderBy: { order: "asc" },
   });
-    where: { deletedAt: null },
 }
 
 /**
@@ -215,7 +214,10 @@ export async function getSkillByIdForAdmin(id: string) {
 
   return prisma.skill.findFirst({
     where: { id, deletedAt: null },
-n/**
+  });
+}
+
+/**
  * Get single experience by ID for admin editing
  *
  * Protected: Requires authentication
@@ -225,8 +227,6 @@ export async function getExperienceByIdForAdmin(id: string) {
 
   return prisma.experience.findFirst({
     where: { id, deletedAt: null },
-  });
-}
   });
 }
 
@@ -351,7 +351,6 @@ export async function getSkills() {
  *
  * Public: No authentication required
  */
-    where: { deletedAt: null },
 export async function getExperiences() {
   return prisma.experience.findMany({
     orderBy: { order: "asc" },
