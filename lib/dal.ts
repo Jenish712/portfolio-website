@@ -75,14 +75,22 @@ export async function getAdminStats() {
     totalProjects,
     publishedProjects,
     draftProjects,
+    featuredProjects,
     totalSkills,
     totalExperiences,
+    deletedProjects,
+    deletedExperiences,
+    deletedSkills,
   ] = await Promise.all([
     prisma.project.count({ where: { deletedAt: null } }),
     prisma.project.count({ where: { status: "published", deletedAt: null } }),
     prisma.project.count({ where: { status: "draft", deletedAt: null } }),
+    prisma.project.count({ where: { featured: true, status: "published", deletedAt: null } }),
     prisma.skill.count({ where: { deletedAt: null } }),
-    prisma.experience.count(),
+    prisma.experience.count({ where: { deletedAt: null } }),
+    prisma.project.count({ where: { deletedAt: { not: null } } }),
+    prisma.experience.count({ where: { deletedAt: { not: null } } }),
+    prisma.skill.count({ where: { deletedAt: { not: null } } }),
   ]);
 
   return {
@@ -90,13 +98,98 @@ export async function getAdminStats() {
       email: user.email ?? '',
       name: user.name ?? null,
     },
-    projects: totalProjects,
+    projects: {
+      total: totalProjects,
+      published: publishedProjects,
+      draft: draftProjects,
+      featured: featuredProjects,
+    },
     skills: totalSkills,
     experiences: totalExperiences,
-    // Additional stats for future use
-    publishedProjects,
-    draftProjects,
+    deleted: {
+      projects: deletedProjects,
+      experiences: deletedExperiences,
+      skills: deletedSkills,
+      total: deletedProjects + deletedExperiences + deletedSkills,
+    },
   };
+}
+
+/**
+ * Get recent activity across all content types
+ *
+ * Protected: Requires authentication
+ */
+export async function getRecentActivity(limit: number = 10) {
+  await verifySession();
+
+  // Get recently updated items from each content type
+  const [recentProjects, recentExperiences, recentSkills] = await Promise.all([
+    prisma.project.findMany({
+      where: { deletedAt: null },
+      orderBy: { updatedAt: 'desc' },
+      take: limit,
+      select: {
+        id: true,
+        title: true,
+        status: true,
+        updatedAt: true,
+      },
+    }),
+    prisma.experience.findMany({
+      where: { deletedAt: null },
+      orderBy: { updatedAt: 'desc' },
+      take: limit,
+      select: {
+        id: true,
+        role: true,
+        org: true,
+        updatedAt: true,
+      },
+    }),
+    prisma.skill.findMany({
+      where: { deletedAt: null },
+      orderBy: { updatedAt: 'desc' },
+      take: limit,
+      select: {
+        id: true,
+        group: true,
+        updatedAt: true,
+      },
+    }),
+  ]);
+
+  // Combine and sort by updatedAt
+  const activities = [
+    ...recentProjects.map(p => ({
+      type: 'project' as const,
+      id: p.id,
+      title: p.title,
+      subtitle: p.status,
+      updatedAt: p.updatedAt,
+      href: `/admin/projects/${p.id}/edit`,
+    })),
+    ...recentExperiences.map(e => ({
+      type: 'experience' as const,
+      id: e.id,
+      title: e.role,
+      subtitle: e.org,
+      updatedAt: e.updatedAt,
+      href: `/admin/experience/${e.id}/edit`,
+    })),
+    ...recentSkills.map(s => ({
+      type: 'skill' as const,
+      id: s.id,
+      title: s.group,
+      subtitle: 'Skill group',
+      updatedAt: s.updatedAt,
+      href: '/admin/skills',
+    })),
+  ]
+    .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+    .slice(0, limit);
+
+  return activities;
 }
 
 /**
