@@ -153,6 +153,19 @@ export async function getAboutForAdmin() {
 }
 
 /**
+ * Get About by ID for admin editing
+ *
+ * Protected: Requires authentication
+ */
+export async function getAboutByIdForAdmin(id: string) {
+  await verifySession();
+
+  return prisma.about.findUnique({
+    where: { id },
+  });
+}
+
+/**
  * Get all skills for admin editing
  *
  * Protected: Requires authentication
