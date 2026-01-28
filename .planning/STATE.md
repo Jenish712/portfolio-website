@@ -149,6 +149,13 @@ Recent decisions affecting current work:
 - Filtered soft-deleted projects at DAL level for consistent data access
 
 **From 03-06 (About Section Editor):**
+
+**From 03-04 (Experience CRUD):**
+- Used controlled state instead of react-hook-form to avoid complex type inference issues with zod schema defaults
+- Created reusable ArrayField component for managing dynamic string arrays (bullets, items)
+- Soft delete pattern with deletedAt timestamp for experience entries
+- Controlled form pattern consistent with About form (03-01)
+
 - TipTap for WYSIWYG rich text editing with toolbar controls
 - Server-side HTML sanitization with whitelist approach (p, strong, em, h2-h3, lists, links, blockquotes)
 - Heading levels restricted to h2-h3 (h1 reserved for page titles)
@@ -224,11 +231,14 @@ None yet.
 - ✅ ImageUpload component (URL-based, reusable)
 - ✅ About form with profile fields (name, title, location, email, avatar)
 - ✅ Changes reflect on public /about page
+- ✅ Plan 04 COMPLETE: Experience CRUD
+- ✅ Soft delete with deletedAt timestamp
+- ✅ Controlled form state pattern (consistent with About form)
 
 **Phase 3 Remaining:**
 - Projects editor (CRUD with gallery, links, metrics)
 - Skills editor (sortable list with grouping)
-- Experience editor (timeline with bullets)
+
 - Social links editor (reorderable list)
 
 **Phase 4 considerations (from research):**
@@ -238,11 +248,11 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-27
-Stopped at: Completed Phase 3 Plan 02 (Projects List with CRUD)
+Last session: 2026-01-28
+Stopped at: Completed Phase 3 Plan 04 (Experience CRUD)
 Resume file: None
-Next: Continue Phase 3 - build project edit form (03-03) and remaining admin editors
+Next: Continue Phase 3 - remaining admin editors (Social links)
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-27 after completing Phase 3 Plan 02 (Projects List with CRUD)*
+*Last updated: 2026-01-28 after completing Phase 3 Plan 04 (Experience CRUD)*
