@@ -28,6 +28,12 @@ export default async function AdminLayout({
               >
                 Dashboard
               </Link>
+              <Link
+                href="/admin/about"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                About
+              </Link>
               {/* More nav links will be added in Phase 3 */}
             </nav>
           </div>
