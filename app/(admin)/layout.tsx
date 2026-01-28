@@ -46,6 +46,12 @@ export default async function AdminLayout({
               >
                 Skills
               </Link>
+              <Link
+                href="/admin/experience"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Experience
+              </Link>
               {/* More nav links will be added in Phase 3 */}
             </nav>
           </div>
