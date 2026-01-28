@@ -89,3 +89,7 @@ node_modules
 
 # Playwright MCP output
 .playwright-mcp/
+
+# Uploaded files
+public/uploads/*
+!public/uploads/.gitkeep
