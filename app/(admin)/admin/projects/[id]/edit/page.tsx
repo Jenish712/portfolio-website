@@ -14,7 +14,13 @@ export const metadata = {
 
 async function getProject(id: string) {
   const project = await prisma.project.findUnique({
-    where: { id, deletedAt: null }
+    where: { id, deletedAt: null },
+    include: {
+      gallery: {
+        where: { order: 0 },
+        take: 1
+      }
+    }
   })
 
   if (!project) return null
@@ -34,6 +40,7 @@ async function getProject(id: string) {
     team: project.team || undefined,
     featured: project.featured,
     status: project.status,
+    imageUrl: project.gallery[0]?.src || undefined,
   }
 }
 

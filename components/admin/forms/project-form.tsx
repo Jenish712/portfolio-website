@@ -30,7 +30,7 @@ const projectFormSchema = z.object({
 type ProjectFormData = z.infer<typeof projectFormSchema>
 
 interface ProjectFormProps {
-  initialData?: Partial<ProjectFormData> & { id?: string }
+  initialData?: Partial<ProjectFormData> & { id?: string; imageUrl?: string }
   mode: 'create' | 'edit'
 }
 
@@ -40,6 +40,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
   const [tech, setTech] = useState<string[]>(initialData?.tech || [])
   const [tags, setTags] = useState<string[]>(initialData?.tags || [])
   const [highlights, setHighlights] = useState<string[]>(initialData?.highlights || [])
+  const [imageUrl, setImageUrl] = useState<string | undefined>(initialData?.imageUrl)
 
   const {
     register,
@@ -100,6 +101,11 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
         formData.append(key, String(value))
       }
     })
+
+    // Add image URL if provided
+    if (imageUrl) {
+      formData.append('imageUrl', imageUrl)
+    }
 
     startTransition(async () => {
       try {
@@ -259,6 +265,15 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
         onChange={setHighlights}
         placeholder="Key achievement or feature"
       />
+
+      {/* Featured Image */}
+      <div>
+        <ImageUpload
+          value={imageUrl}
+          onChange={setImageUrl}
+          label="Featured Image"
+        />
+      </div>
 
       {/* Status & Featured */}
       <div className="flex flex-wrap gap-6">
