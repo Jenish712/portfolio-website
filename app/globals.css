@@ -73,7 +73,139 @@
     transition-duration: 150ms;
   }
 
+  /* Add transform and box-shadow transitions only when motion is preferred */
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+      transition-property: background-color, border-color, color, fill, stroke, transform, box-shadow;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Card hover effect - lift with shadow */
+  @media (prefers-reduced-motion: no-preference) {
+    .card-hover {
+      transition: transform 250ms ease-in-out, box-shadow 250ms ease-in-out;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    .dark .card-hover:hover {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-hover:active {
+      transform: scale(0.98);
+    }
+  }
+
+  /* Button hover/press effect */
+  @media (prefers-reduced-motion: no-preference) {
+    .button-hover {
+      transition: transform 200ms ease-in-out, background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    }
+
+    .button-hover:hover:not(:disabled) {
+      transform: scale(1.02);
+    }
+
+    .button-hover:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+  }
+
+  /* For reduced motion users, keep color transitions */
+  .button-hover {
+    transition: background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  }
+
+  /* Link hover effect */
+  .link-hover {
+    transition: color 200ms ease-in-out;
+  }
+
+  /* Icon button hover */
+  @media (prefers-reduced-motion: no-preference) {
+    .icon-hover {
+      transition: transform 200ms ease-in-out, background-color 200ms ease-in-out;
+    }
+
+    .icon-hover:hover {
+      transform: scale(1.1);
+    }
+
+    .icon-hover:active {
+      transform: scale(0.95);
+    }
+  }
+
+  /* For reduced motion users, keep color transitions */
+  .icon-hover {
+    transition: background-color 200ms ease-in-out;
+  }
+
+  /* Filter chip hover */
+  @media (prefers-reduced-motion: no-preference) {
+    .chip-hover {
+      transition: transform 200ms ease-in-out, background-color 200ms ease-in-out;
+    }
+
+    .chip-hover:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .dark .chip-hover:hover {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    .chip-hover:active {
+      transform: scale(0.95);
+    }
+  }
+
+  /* For reduced motion users, keep color transitions */
+  .chip-hover {
+    transition: background-color 200ms ease-in-out;
+  }
+
+  /* Prominent focus ring */
+  .focus-ring:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+
+  /* Disabled button shake animation */
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-3px);
+    }
+    75% {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .disabled-shake {
+      animation: shake 300ms ease-in-out;
+    }
+  }
+
+  /* Form input smooth transitions for validation states */
+  .form-input-transition {
+    transition: border-color 200ms ease-in-out, background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
   }
 }
