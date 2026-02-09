@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 4 of 6 (Animations & Polish - IN PROGRESS)
-Plan: 2 of 7 (Foundation + hover effects complete)
-Status: Phase 4 in progress - animation foundation and micro-interactions in place
-Last activity: 2026-02-08 - Completed 04-02-PLAN.md
+Plan: 4 of 7 (Foundation, hover effects, scroll reveals, loading states complete)
+Status: Phase 4 in progress - animations and loading feedback in place
+Last activity: 2026-02-08 - Completed 04-04-PLAN.md
 
-Progress: [██████░░░░] 65%
+Progress: [██████░░░░] 71%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 22
+- Total plans completed: 23
 - Average duration: 6 min
-- Total execution time: 2.18 hours
+- Total execution time: 2.27 hours
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: [██████░░░░] 65%
 | 02-content-showcase | 7 | 50 min | 7 min |
 | 02.1-playwright-mcp-integration | 1 | 2 min | 2 min |
 | 03-admin-cms | 7 | 51 min | 7.3 min |
-| 04-animations-and-polish | 2 | 6 min | 3 min |
+| 04-animations-and-polish | 3 | 11 min | 3.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 15min, 5min, 1min, 4min, 2min
-- Trend: Phase 4 progressing - hover effects and micro-interactions added
+- Last 5 plans: 5min, 1min, 4min, 2min, 5min
+- Trend: Phase 4 progressing - scroll reveals and parallax effects active
 
 *Updated after each plan completion*
 
@@ -192,6 +192,15 @@ Recent decisions affecting current work:
 - Shared animation constants: centralized durations/easings/variants for consistency
 
 **From 04-02 (Hover Effects & Micro-Interactions):**
+n**From 04-04 (Loading States & Animated Feedback):**
+- Static gray skeletons (no pulse/shimmer animation per user preference)
+- Theme-aware bg-muted instead of hardcoded dark colors
+- AnimatedCheckmark draws in with SVG path animation (0.5s)
+- LoadingSpinner uses CSS animate-spin (lightweight, no Framer Motion)
+- Error messages slide in from above with 0.2s motion.p transition
+- Success state shows centered checkmark + fade-in container
+- Skeleton component accepts all HTMLDivElement props for flexibility
+- AnimatedFeedback components honor prefers-reduced-motion
 - Wrap all transform/scale animations in prefers-reduced-motion media queries
 - Keep color transitions active for reduced-motion users (feedback without motion)
 - Use compositor-optimized properties (transform, opacity) for 60fps performance
@@ -202,6 +211,17 @@ Recent decisions affecting current work:
 - Disabled state feedback: shake animation on click attempt (300ms)
 - Form input transitions smooth validation color changes
 - All interactive elements use cn() utility for clean className composition
+
+**From 04-03 (Scroll Reveals, Parallax & Kinetic Typography):**
+- Reverse mode by default (content fades out when scrolling back up)
+- Fast-scroll detection threshold 1000px/s (skip animations for instant visibility)
+- Parallax offset 0.15 (15%) for subtle depth on featured projects
+- Kinetic heading word stagger 80ms for natural reading rhythm
+- ScrollReveal threshold 0.2 (20% visibility) for earlier trigger
+- Section IDs preserved on actual elements (not wrappers) for scroll spy compatibility
+- ScrollReveal with stagger prop for cascading animations
+- ParallaxSection for depth layering on featured content
+- KineticHeading for impactful text reveals on landing sections
 
 **Earlier decisions:**
 - Next.js over Astro: Need full-stack framework with API routes for admin panel, better animation support
@@ -280,19 +300,29 @@ None yet.
 - ✅ Disabled button shake animation for better UX
 - ✅ Form inputs smoothly transition validation colors
 - ✅ All transform animations respect prefers-reduced-motion
-- [ ] Plan 03: Hero section animations (fade-in stagger)
-- [ ] Plan 04: Project card animations (scroll-triggered)
-- [ ] Plan 05: Skills section animations (progress bars)
-- [ ] Plan 06: Experience timeline animations (fade-in on scroll)
-- [ ] Plan 07: Contact form animations (field focus states)
+- ✅ Plan 03 COMPLETE: Scroll Reveals & Parallax Effects
+- ✅ ScrollReveal, Parallax, KineticHeading components created
+- ✅ Hero section has kinetic heading animation
+- ✅ Project cards fade in on scroll
+- ✅ About page parallax background
+- ✅ Plan 04 COMPLETE: Loading States & Animated Feedback
+- ✅ Skeleton component (static gray, no pulse animation)
+- ✅ AnimatedCheckmark, AnimatedError, LoadingSpinner components
+- ✅ Projects loading states use theme-aware skeletons
+- ✅ Contact form has animated success/error feedback
+- [ ] Plan 05: Hero section animations (fade-in stagger)
+- [ ] Plan 06: Project card animations (scroll-triggered)
+- [ ] Plan 07: Skills section animations (progress bars)
+
+
 
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 04-02-PLAN.md (Hover Effects & Micro-Interactions)
+Stopped at: Completed 04-04-PLAN.md (Loading States & Animated Feedback)
 Resume file: None
-Next: Execute 04-03-PLAN.md (Hero section animations or scroll reveals)
+Next: Execute 04-05-PLAN.md (remaining animation plans)
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-02-08 after plan 04-02 completion*
+*Last updated: 2026-02-08 after plan 04-04 completion*
