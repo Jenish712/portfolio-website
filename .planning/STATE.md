@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 
 ## Current Position
 
-Phase: 3 of 6 (Admin CMS - COMPLETE)
-Plan: 7 of 7 (All plans complete)
-Status: Phase 3 COMPLETE, verified and ready for Phase 4
-Last activity: 2026-01-28 - Phase 3 verification passed (8/8 must-haves)
+Phase: 4 of 6 (Animations & Polish - IN PROGRESS)
+Plan: 1 of 7 (Foundation complete)
+Status: Phase 4 started - animation foundation in place
+Last activity: 2026-02-08 - Completed 04-01-PLAN.md
 
-Progress: [██████░░░░] 60%
+Progress: [██████░░░░] 62%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 20
+- Total plans completed: 21
 - Average duration: 6 min
-- Total execution time: 2.08 hours
+- Total execution time: 2.15 hours
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: [██████░░░░] 60%
 | 02-content-showcase | 7 | 50 min | 7 min |
 | 02.1-playwright-mcp-integration | 1 | 2 min | 2 min |
 | 03-admin-cms | 7 | 51 min | 7.3 min |
+| 04-animations-and-polish | 1 | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 8min, 5min, 15min, 5min, 1min (gap fix)
-- Trend: Phase 3 complete - comprehensive admin CMS with all content management features
+- Last 5 plans: 5min, 15min, 5min, 1min, 4min
+- Trend: Phase 4 started - animation foundation with page transitions and smooth scroll
 
 *Updated after each plan completion*
 
@@ -170,13 +171,25 @@ Recent decisions affecting current work:
 - Drag-and-drop image upload to public/uploads/ with file validation
 - Form submission with useTransition for loading states
 - Redirect to projects list after successful create/update
-
 - TipTap for WYSIWYG rich text editing with toolbar controls
 - Server-side HTML sanitization with whitelist approach (p, strong, em, h2-h3, lists, links, blockquotes)
 - Heading levels restricted to h2-h3 (h1 reserved for page titles)
 - Safe link transformation (target='_blank' + rel='noopener noreferrer')
 - Image upload via URL input (no file upload/cloud storage yet)
 - Reusable components: RichTextEditor and ImageUpload
+- Fixed TypeScript types: removed .default() from array/boolean schema fields for proper inference
+
+**From 04-01 (Animation Foundation):**
+- Use enter-only page transitions (App Router doesn't support exit animations)
+- Default to reduced motion on SSR to prevent hydration mismatch
+- Lenis smooth scroll with autoRaf for zero-maintenance RAF loop
+- Store Lenis instance on window for programmatic access (type-safe with declaration)
+- 250ms normal animation duration for perceived responsiveness
+- 1000px/s fast scroll threshold for skipping animations
+- SSR-safe hooks: default to conservative value on server, read media query after mount
+- Accessibility-first: all animations honor prefers-reduced-motion
+- Global Lenis instance pattern: stored on window.__lenis for anchor link integration
+- Shared animation constants: centralized durations/easings/variants for consistency
 
 **Earlier decisions:**
 - Next.js over Astro: Need full-stack framework with API routes for admin panel, better animation support
@@ -228,52 +241,40 @@ None yet.
 - ✅ Output directory configured and gitignored
 - ✅ Visual verification ready for Phase 3 Admin CMS development
 
-**Phase 3 IN PROGRESS (Admin CMS):**
-- ✅ Plan 01 COMPLETE: Foundation infrastructure
-- ✅ All CMS dependencies installed (TipTap, dnd-kit, react-hot-toast, react-hook-form)
-- ✅ Zod validation schemas for all content types (project, experience, skill, about)
-- ✅ Toast notification system integrated into admin layout
-- ✅ useDebounce hook ready for auto-save functionality
-- ✅ Plan 02 COMPLETE: Projects list with CRUD operations
-- ✅ Soft delete implementation (deletedAt field) for data recovery
-- ✅ Individual actions: edit, toggle status, duplicate, delete
-- ✅ Bulk operations: select all, bulk publish/unpublish, bulk delete
-- ✅ Optimistic UI updates with toast notifications
-- ✅ Status filtering and project counts
-- ✅ Plan 03 COMPLETE: Projects CRUD Forms
-- ✅ React Hook Form with Zod validation for comprehensive project forms
-- ✅ Auto-slug generation from title (create mode only)
-- ✅ Dynamic array fields for tech stack, tags, and highlights
-- ✅ Drag-and-drop image upload with file validation (5MB max, JPG/PNG/WebP/GIF)
-- ✅ New project page (/admin/projects/new) and edit page (/admin/projects/[id]/edit)
-- ✅ Form redirects to projects list after successful save
-- ✅ Plan 06 COMPLETE: About section editor
-- ✅ TipTap rich text editor with toolbar (bold, italic, headings, lists, quotes)
-- ✅ HTML sanitization with whitelist for XSS prevention
-- ✅ ImageUpload component (URL-based, reusable)
-- ✅ About form with profile fields (name, title, location, email, avatar)
-- ✅ Changes reflect on public /about page
-- ✅ Plan 04 COMPLETE: Experience CRUD
-- ✅ Soft delete with deletedAt timestamp
-- ✅ Controlled form state pattern (consistent with About form)
-- ✅ Plan 07 COMPLETE: Admin Dashboard Enhancement
-- ✅ Detailed stats breakdown (projects, experiences, skills, soft-deleted counts)
-- ✅ Recent activity feed across all content types
-- ✅ Quick action links for content creation
-- ✅ Automated purge endpoint (/api/cron/purge-deleted) with CRON_SECRET auth
+**Phase 3 COMPLETE (Admin CMS):**
+- ✅ All 7 plans executed successfully
+- ✅ Foundation infrastructure with CMS dependencies
+- ✅ Projects list with CRUD operations and soft delete
+- ✅ Projects CRUD forms with React Hook Form + Zod validation
+- ✅ About section editor with TipTap rich text
+- ✅ Experience CRUD with controlled form pattern
+- ✅ Skills management (reordering, editing)
+- ✅ Admin Dashboard with stats and activity feed
+- ✅ Automated purge endpoint for soft-deleted records
 
-**Phase 4 considerations (from research):**
-- Animation implementation with App Router may need research-phase if complex issues arise
-- Test animations on throttled mobile devices continuously
-- Exit animations in App Router are unsupported, design around enter animations
+**Phase 4 IN PROGRESS (Animations & Polish):**
+- ✅ Plan 01 COMPLETE: Animation Foundation
+- ✅ Framer Motion and Lenis installed (12.33.0, 1.3.17)
+- ✅ Four reusable hooks (usePrefersReducedMotion, useScrollVelocity, useIntersectionObserver, useDebounce)
+- ✅ Shared animation constants and variants (animations.ts)
+- ✅ Enter-only page transitions active on all routes (fade + upward slide, 250ms)
+- ✅ Lenis smooth scrolling integrated globally
+- ✅ About page sidebar anchor links work with Lenis
+- ✅ All animations honor prefers-reduced-motion
+- [ ] Plan 02: Hero section animations (fade-in stagger)
+- [ ] Plan 03: Project card animations (scroll-triggered)
+- [ ] Plan 04: Skills section animations (progress bars)
+- [ ] Plan 05: Experience timeline animations (fade-in on scroll)
+- [ ] Plan 06: Contact form animations (field focus states)
+- [ ] Plan 07: Micro-interactions (hover effects, button states)
 
 ## Session Continuity
 
-Last session: 2026-01-28
-Stopped at: Phase 3 complete and verified (8/8 must-haves passed)
+Last session: 2026-02-08
+Stopped at: Completed 04-01-PLAN.md (Animation Foundation)
 Resume file: None
-Next: Plan Phase 4 (Animations & Polish)
+Next: Execute 04-02-PLAN.md (Hero section animations)
 
 ---
 *State initialized: 2026-01-24*
-*Last updated: 2026-01-28 after Phase 3 completion and verification*
+*Last updated: 2026-02-08 after plan 04-01 completion*
