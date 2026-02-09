@@ -2,6 +2,7 @@
 
 import { ThemeProvider } from 'next-themes'
 import { SessionProvider } from 'next-auth/react'
+import { SmoothScroll } from '@/components/animations/SmoothScroll'
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -12,7 +13,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         enableSystem
         disableTransitionOnChange={false}
       >
-        {children}
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
       </ThemeProvider>
     </SessionProvider>
   )

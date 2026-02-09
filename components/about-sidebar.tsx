@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { scrollToAnchor } from '@/components/animations/SmoothScroll'
 
 interface AboutSidebarProps {
   sections: { id: string; label: string }[]
@@ -42,8 +43,8 @@ export function AboutSidebar({ sections }: AboutSidebarProps) {
   }, [sections])
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    // Use Lenis smooth scroll with offset for sticky header spacing
+    scrollToAnchor(id, -32)
   }
 
   return (
