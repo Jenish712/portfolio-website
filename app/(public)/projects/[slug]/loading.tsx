@@ -1,60 +1,62 @@
+import { Skeleton } from '@/components/ui/Skeleton'
+
 /**
  * Loading skeleton for project detail page
  * Displays while project data is being fetched
  */
 export default function ProjectLoading() {
   return (
-    <div className="min-h-screen py-12 animate-pulse">
+    <div className="min-h-screen py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header skeleton */}
         <header className="mb-8 space-y-4">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 h-5">
-            <div className="w-20 h-4 bg-gray-800 rounded"></div>
-            <span className="text-gray-600">/</span>
-            <div className="w-32 h-4 bg-gray-800 rounded"></div>
+            <Skeleton className="w-20 h-4" />
+            <span className="text-muted-foreground">/</span>
+            <Skeleton className="w-32 h-4" />
           </div>
 
           {/* Title */}
-          <div className="h-10 bg-gray-800 rounded w-3/4"></div>
+          <Skeleton className="h-10 w-3/4" />
 
           {/* Category */}
-          <div className="h-6 bg-gray-800 rounded w-1/4"></div>
+          <Skeleton className="h-6 w-1/4" />
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2">
-            <div className="w-20 h-6 bg-gray-800 rounded-full"></div>
-            <div className="w-24 h-6 bg-gray-800 rounded-full"></div>
-            <div className="w-16 h-6 bg-gray-800 rounded-full"></div>
+            <Skeleton className="w-20 h-6 rounded-full" />
+            <Skeleton className="w-24 h-6 rounded-full" />
+            <Skeleton className="w-16 h-6 rounded-full" />
           </div>
         </header>
 
         {/* Description skeleton */}
         <section className="mb-8 space-y-3">
-          <div className="h-5 bg-gray-800 rounded w-full"></div>
-          <div className="h-5 bg-gray-800 rounded w-full"></div>
-          <div className="h-5 bg-gray-800 rounded w-3/4"></div>
+          <Skeleton className="h-5 w-full" />
+          <Skeleton className="h-5 w-full" />
+          <Skeleton className="h-5 w-3/4" />
         </section>
 
         {/* Tech Stack skeleton */}
         <section className="mb-8 space-y-4">
-          <div className="h-7 bg-gray-800 rounded w-32"></div>
+          <Skeleton className="h-7 w-32" />
           <div className="flex flex-wrap gap-2">
-            <div className="w-24 h-10 bg-gray-800 rounded-lg"></div>
-            <div className="w-32 h-10 bg-gray-800 rounded-lg"></div>
-            <div className="w-28 h-10 bg-gray-800 rounded-lg"></div>
-            <div className="w-20 h-10 bg-gray-800 rounded-lg"></div>
+            <Skeleton className="w-24 h-10 rounded-lg" />
+            <Skeleton className="w-32 h-10 rounded-lg" />
+            <Skeleton className="w-28 h-10 rounded-lg" />
+            <Skeleton className="w-20 h-10 rounded-lg" />
           </div>
         </section>
 
         {/* Metrics skeleton */}
         <section className="mb-8 space-y-4">
-          <div className="h-7 bg-gray-800 rounded w-32"></div>
+          <Skeleton className="h-7 w-32" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="p-4 bg-gray-900 rounded-lg border border-gray-800">
-                <div className="h-8 bg-gray-800 rounded w-3/4 mb-2"></div>
-                <div className="h-4 bg-gray-800 rounded w-full"></div>
+              <div key={i} className="p-4 bg-muted/50 rounded-lg border border-border">
+                <Skeleton className="h-8 w-3/4 mb-2" />
+                <Skeleton className="h-4 w-full" />
               </div>
             ))}
           </div>
@@ -63,19 +65,19 @@ export default function ProjectLoading() {
         {/* Links skeleton */}
         <section className="mb-8">
           <div className="flex flex-wrap gap-4">
-            <div className="w-32 h-12 bg-gray-800 rounded-lg"></div>
-            <div className="w-40 h-12 bg-gray-800 rounded-lg"></div>
+            <Skeleton className="w-32 h-12 rounded-lg" />
+            <Skeleton className="w-40 h-12 rounded-lg" />
           </div>
         </section>
 
         {/* Gallery skeleton */}
         <section className="mb-12 space-y-6">
-          <div className="h-7 bg-gray-800 rounded w-24"></div>
+          <Skeleton className="h-7 w-24" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[1, 2].map((i) => (
               <div key={i} className="space-y-2">
-                <div className="aspect-video bg-gray-900 rounded-lg border border-gray-800"></div>
-                <div className="h-4 bg-gray-800 rounded w-3/4 mx-auto"></div>
+                <Skeleton className="aspect-video rounded-lg" />
+                <Skeleton className="h-4 w-3/4 mx-auto" />
               </div>
             ))}
           </div>
@@ -85,21 +87,21 @@ export default function ProjectLoading() {
         <div className="space-y-12">
           {[1, 2].map((i) => (
             <section key={i} className="space-y-6">
-              <div className="h-7 bg-gray-800 rounded w-48"></div>
+              <Skeleton className="h-7 w-48" />
               <div className="space-y-3">
-                <div className="h-5 bg-gray-800 rounded w-full"></div>
-                <div className="h-5 bg-gray-800 rounded w-full"></div>
-                <div className="h-5 bg-gray-800 rounded w-5/6"></div>
+                <Skeleton className="h-5 w-full" />
+                <Skeleton className="h-5 w-full" />
+                <Skeleton className="h-5 w-5/6" />
               </div>
               {/* Code block skeleton */}
-              <div className="rounded-lg overflow-hidden bg-[#0d1117] border border-gray-800">
-                <div className="px-4 py-2 bg-[#161b22] border-b border-gray-800">
-                  <div className="h-4 bg-gray-700 rounded w-32"></div>
+              <div className="rounded-lg overflow-hidden border border-border">
+                <div className="px-4 py-2 bg-muted/50 border-b border-border">
+                  <Skeleton className="h-4 w-32" />
                 </div>
-                <div className="p-4 space-y-2">
-                  <div className="h-4 bg-gray-700 rounded w-full"></div>
-                  <div className="h-4 bg-gray-700 rounded w-5/6"></div>
-                  <div className="h-4 bg-gray-700 rounded w-4/5"></div>
+                <div className="p-4 space-y-2 bg-muted/20">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-5/6" />
+                  <Skeleton className="h-4 w-4/5" />
                 </div>
               </div>
             </section>
