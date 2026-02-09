@@ -1,6 +1,6 @@
 # Phase 4: Animations & Polish - Context
 
-**Gathered:** 2026-01-28
+**Gathered:** 2026-01-28 (Updated: 2026-02-08)
 **Status:** Ready for planning
 
 <domain>
@@ -15,11 +15,11 @@ Add smooth animations and professional micro-interactions to the portfolio. Visi
 
 ### Page Transition Style
 - Fast duration: 200-300ms (snappy, modern web app feel)
-- Apply to major navigation only (top-level nav clicks, skip filter/pagination transitions)
 - Enter-only animations (work within App Router constraints, no exit animations)
 - Preserve scroll position when returning to previous pages
 - Honor prefers-reduced-motion (users with motion sensitivity get instant navigation)
 - Skip animations if page loading takes >500ms (prioritize content visibility on slow networks)
+- Which navigation actions trigger transitions: Claude's discretion (major nav vs. all navigation)
 - Transition style and shared element continuity: Claude's discretion
 
 ### Interactive Feedback
@@ -35,17 +35,17 @@ Add smooth animations and professional micro-interactions to the portfolio. Visi
 
 ### Scroll-Triggered Reveals
 - Animation style: Scale + fade (content starts slightly smaller, scales to 100% while fading)
-- No stagger timing (entire section reveals simultaneously)
-- Animate once only (no re-animation when scrolling back up)
-- Images animate with parent container (cohesive, simple)
+- Re-trigger behavior: Reverse on scroll up (content fades out when scrolling up past it)
 - Skip animations if scrolling fast (detect high velocity, show content instantly)
+- Stagger timing: Claude's discretion (simultaneous vs. cascading)
+- Images: Claude's discretion (animate with parent vs. separate animation)
 - Scroll trigger threshold and hero section reveals: Claude's discretion
 
 ### Loading & State Transitions
 - Loading style: Skeleton screens (gray placeholders matching content layout)
 - Skeleton transition: Morph into real content (skeleton elements transform into actual content)
 - Skeleton animation: Static gray placeholders (no pulse/shimmer)
-- Form submissions: Toast notification immediately ("Submitting..." toast, button disabled)
+- Form submissions: Button loading state (spinner + disabled) with optional toast notification
 - Success/error feedback: Animated icons (checkmark draws in/scales, error icon shakes)
 - Success auto-dismiss: 3-4 seconds
 - Optimistic UI failures: Revert instantly + toast error (UI snaps back, error toast explains)
@@ -58,6 +58,9 @@ Add smooth animations and professional micro-interactions to the portfolio. Visi
 - Hero section reveal timing (on-load vs. instant)
 - Hover stagger for grouped elements (skill badges, etc.)
 - Route loading progress indicators (top bar vs. skeleton)
+- Which navigation actions trigger transitions (major nav only vs. all)
+- Stagger timing for scroll reveals (simultaneous vs. cascading)
+- Image animation strategy (with parent vs. separate)
 
 </decisions>
 
@@ -82,4 +85,4 @@ None — discussion stayed within phase scope.
 ---
 
 *Phase: 04-animations-and-polish*
-*Context gathered: 2026-01-28*
+*Context gathered: 2026-01-28 (Updated: 2026-02-08)*
