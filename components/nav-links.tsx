@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { cn } from '@/lib/utils'
 
 interface NavLinksProps {
   links: { href: string; label: string }[]
@@ -22,11 +23,12 @@ export function NavLinks({ links }: NavLinksProps) {
             key={link.href}
             href={link.href}
             aria-current={isActive ? 'page' : undefined}
-            className={
+            className={cn(
+              'font-mono link-hover',
               isActive
-                ? 'text-primary underline underline-offset-4 font-mono'
-                : 'hover:underline hover:underline-offset-4 transition-all font-mono'
-            }
+                ? 'text-primary underline underline-offset-4'
+                : 'hover:underline hover:underline-offset-4'
+            )}
           >
             {link.label}
           </Link>

@@ -1,12 +1,16 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 import { submitContactForm, ContactFormState } from '@/app/actions/contact'
+import { cn } from '@/lib/utils'
+import { LoadingSpinner, AnimatedCheckmark } from '@/components/ui/AnimatedFeedback'
+import { motion } from 'framer-motion'
 
 export function ContactForm() {
   const [state, setState] = useState<ContactFormState>(null)
   const [pending, startTransition] = useTransition()
   const [timestamp, setTimestamp] = useState<number>()
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setTimestamp(Date.now())
@@ -14,12 +18,19 @@ export function ContactForm() {
 
   if (state?.success) {
     return (
-      <div className="p-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg" role="alert">
-        <h2 className="text-lg font-semibold text-green-900 dark:text-green-100 mb-2">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+        className="p-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+        role="alert"
+      >
+        <AnimatedCheckmark size={48} className="mx-auto mb-4" />
+        <h2 className="text-lg font-semibold text-green-900 dark:text-green-100 mb-2 text-center">
           Message Sent!
         </h2>
-        <p className="text-green-700 dark:text-green-300">{state.message}</p>
-      </div>
+        <p className="text-green-700 dark:text-green-300 text-center">{state.message}</p>
+      </motion.div>
     )
   }
 
@@ -31,6 +42,15 @@ export function ContactForm() {
       const result = await submitContactForm(state, formData)
       setState(result)
     })
+  }
+
+  const handleDisabledClick = () => {
+    if (pending && buttonRef.current) {
+      buttonRef.current.classList.add('disabled-shake')
+      setTimeout(() => {
+        buttonRef.current?.classList.remove('disabled-shake')
+      }, 300)
+    }
   }
 
   return (
@@ -57,14 +77,23 @@ export function ContactForm() {
           name="name"
           required
           minLength={2}
-          className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
+          className={cn(
+            "w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent form-input-transition"
+          )}
           aria-describedby={state?.errors?.name ? 'name-error' : undefined}
           aria-invalid={state?.errors?.name ? 'true' : undefined}
         />
         {state?.errors?.name && (
-          <p id="name-error" className="mt-1 text-sm text-destructive" role="alert">
+          <motion.p
+            id="name-error"
+            className="mt-1 text-sm text-destructive"
+            role="alert"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
             {state.errors.name[0]}
-          </p>
+          </motion.p>
         )}
       </div>
 
@@ -78,14 +107,23 @@ export function ContactForm() {
           id="email"
           name="email"
           required
-          className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
+          className={cn(
+            "w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent form-input-transition"
+          )}
           aria-describedby={state?.errors?.email ? 'email-error' : undefined}
           aria-invalid={state?.errors?.email ? 'true' : undefined}
         />
         {state?.errors?.email && (
-          <p id="email-error" className="mt-1 text-sm text-destructive" role="alert">
+          <motion.p
+            id="email-error"
+            className="mt-1 text-sm text-destructive"
+            role="alert"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
             {state.errors.email[0]}
-          </p>
+          </motion.p>
         )}
       </div>
 
@@ -100,14 +138,23 @@ export function ContactForm() {
           name="subject"
           required
           minLength={5}
-          className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
+          className={cn(
+            "w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent form-input-transition"
+          )}
           aria-describedby={state?.errors?.subject ? 'subject-error' : undefined}
           aria-invalid={state?.errors?.subject ? 'true' : undefined}
         />
         {state?.errors?.subject && (
-          <p id="subject-error" className="mt-1 text-sm text-destructive" role="alert">
+          <motion.p
+            id="subject-error"
+            className="mt-1 text-sm text-destructive"
+            role="alert"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
             {state.errors.subject[0]}
-          </p>
+          </motion.p>
         )}
       </div>
 
@@ -122,14 +169,23 @@ export function ContactForm() {
           required
           minLength={10}
           rows={6}
-          className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent resize-y"
+          className={cn(
+            "w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent resize-y form-input-transition"
+          )}
           aria-describedby={state?.errors?.message ? 'message-error' : undefined}
           aria-invalid={state?.errors?.message ? 'true' : undefined}
         />
         {state?.errors?.message && (
-          <p id="message-error" className="mt-1 text-sm text-destructive" role="alert">
+          <motion.p
+            id="message-error"
+            className="mt-1 text-sm text-destructive"
+            role="alert"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
             {state.errors.message[0]}
-          </p>
+          </motion.p>
         )}
       </div>
 
@@ -142,11 +198,22 @@ export function ContactForm() {
 
       {/* Submit button */}
       <button
+        ref={buttonRef}
         type="submit"
         disabled={pending}
-        className="w-full py-3 px-4 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        onClick={pending ? handleDisabledClick : undefined}
+        className={cn(
+          "w-full py-3 px-4 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed button-hover inline-flex items-center justify-center"
+        )}
       >
-        {pending ? 'Sending...' : 'Send Message'}
+        {pending ? (
+          <>
+            <LoadingSpinner size={16} className="mr-2" />
+            Sending...
+          </>
+        ) : (
+          'Send Message'
+        )}
       </button>
     </form>
   )

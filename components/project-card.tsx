@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Project } from '@prisma/client'
+import { cn } from '@/lib/utils'
 
 interface ProjectCardProps {
   project: Project
@@ -7,11 +8,13 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const tags = project.tags as string[]
-  
+
   return (
-    <Link 
+    <Link
       href={`/projects/${project.slug}`}
-      className="group block p-6 rounded-lg border border-border bg-card hover:border-primary transition-colors"
+      className={cn(
+        "group block p-6 rounded-lg border border-border bg-card hover:border-primary card-hover"
+      )}
     >
       <h3 className="font-mono text-xl font-semibold text-foreground group-hover:text-primary transition-colors mb-2">
         {project.title}

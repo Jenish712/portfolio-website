@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Project } from '@prisma/client'
 import { ProjectCard } from './project-card'
+import { cn } from '@/lib/utils'
 
 interface ProjectFiltersProps {
   projects: Project[]
@@ -31,11 +32,12 @@ export function ProjectFilters({ projects, categories }: ProjectFiltersProps) {
           <button
             onClick={() => setActiveCategory(null)}
             aria-pressed={activeCategory === null}
-            className={`px-4 py-2 rounded-full font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            className={cn(
+              'px-4 py-2 rounded-full font-mono text-sm chip-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
               activeCategory === null
                 ? 'bg-primary text-primary-foreground font-semibold'
                 : 'bg-muted text-muted-foreground hover:bg-muted/80'
-            }`}
+            )}
           >
             All
           </button>
@@ -44,11 +46,12 @@ export function ProjectFilters({ projects, categories }: ProjectFiltersProps) {
               key={category}
               onClick={() => setActiveCategory(category)}
               aria-pressed={activeCategory === category}
-              className={`px-4 py-2 rounded-full font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+              className={cn(
+                'px-4 py-2 rounded-full font-mono text-sm chip-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
                 activeCategory === category
                   ? 'bg-primary text-primary-foreground font-semibold'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
-              }`}
+              )}
             >
               {category}
             </button>

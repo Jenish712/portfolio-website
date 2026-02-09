@@ -1,5 +1,6 @@
 import { getSocialLinks } from '@/lib/queries/about'
 import { Github, Linkedin, Mail } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 // Map icon names from database to Lucide icons
 const iconMap = {
@@ -29,7 +30,7 @@ export async function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="p-2 rounded-md hover:bg-accent transition-colors"
+                  className={cn("p-2 rounded-md hover:bg-accent icon-hover")}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
