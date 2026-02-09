@@ -18,13 +18,13 @@ const projectFormSchema = z.object({
   description: z.string().optional(),
   longDescription: z.string().optional(),
   summary: z.string().optional(),
-  tech: z.array(z.string()).default([]),
-  tags: z.array(z.string()).default([]),
-  highlights: z.array(z.string()).default([]),
+  tech: z.array(z.string()),
+  tags: z.array(z.string()),
+  highlights: z.array(z.string()),
   timeline: z.string().optional(),
   team: z.string().optional(),
-  featured: z.boolean().default(false),
-  status: z.enum(['draft', 'published']).default('draft'),
+  featured: z.boolean(),
+  status: z.enum(['draft', 'published']),
 })
 
 type ProjectFormData = z.infer<typeof projectFormSchema>
@@ -57,6 +57,9 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
       description: initialData?.description || '',
       longDescription: initialData?.longDescription || '',
       summary: initialData?.summary || '',
+      tech: initialData?.tech || [],
+      tags: initialData?.tags || [],
+      highlights: initialData?.highlights || [],
       timeline: initialData?.timeline || '',
       team: initialData?.team || '',
       featured: initialData?.featured || false,
@@ -270,7 +273,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
       <div>
         <ImageUpload
           value={imageUrl}
-          onChange={setImageUrl}
+          onChange={(url) => setImageUrl(url === null ? undefined : url)}
           label="Featured Image"
         />
       </div>
