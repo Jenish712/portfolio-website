@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/lib/hooks/usePrefersReducedMotion'
 
@@ -15,6 +15,7 @@ interface ParallaxSectionProps {
  * - Uses Framer Motion's useScroll for scroll-based animation
  * - Respects prefers-reduced-motion
  * - Configurable offset for parallax intensity
+ * - Defers scroll tracking until after hydration to avoid SSR mismatch
  */
 export function ParallaxSection({
   children,
@@ -23,16 +24,21 @@ export function ParallaxSection({
 }: ParallaxSectionProps) {
   const prefersReducedMotion = usePrefersReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const { scrollYProgress } = useScroll({
-    target: ref,
+    target: mounted ? ref : undefined,
     offset: ['start end', 'end start'],
   })
 
   const y = useTransform(scrollYProgress, [0, 1], ['0%', `${offset * 100}%`])
 
-  // Skip parallax if user prefers reduced motion
-  if (prefersReducedMotion) {
+  // Skip parallax if user prefers reduced motion or not yet mounted
+  if (prefersReducedMotion || !mounted) {
     return <div className={className}>{children}</div>
   }
 
