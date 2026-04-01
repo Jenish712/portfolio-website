@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Admin user for authentication
+model User {
+  id             String    @id @default(uuid())
+  email          String    @unique
+  hashedPassword String
+  name           String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+// About section (single record, editable)
+model About {
+  id        String   @id @default(uuid())
+  name      String
+  title     String
+  summary   String   @db.Text
+  location  String?
+  email     String?
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Social links for about section
+model Social {
+  id        String   @id @default(uuid())
+  label     String
+  href      String
+  icon      String   // Icon name (e.g., "Github", "Linkedin", "Mail")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+// Skills grouped by category
+model Skill {
+  id        String    @id @default(uuid())
+  group     String    // Category name (e.g., "Languages", "Protocols")
+  items     Json      @default("[]") // Array of skill strings
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete timestamp
+
+  @@index([order])
+}
+
+// Work experience entries
+model Experience {
+  id        String    @id @default(uuid())
+  role      String
+  org       String
+  location  String?
+  period    String    // e.g., "Aug 2024 – Dec 2024"
+  bullets   Json      @default("[]") // Array of bullet points (can be nested)
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete timestamp
+
+  @@index([order])
+}
+
+// Projects (from existing schema with added 'featured' field)
+model Project {
+  id              String            @id @default(uuid())
+  title           String
+  slug            String            @unique
+  category        String?
+  description     String?           @db.Text
+  longDescription String?           @db.Text
+  summary         String?           @db.Text
+  content         Json              @default("[]")
+  tech            Json              @default("[]")
+  tags            Json              @default("[]")
+  highlights      Json              @default("[]")
+  timeline        String?
+  team            String?
+  featured        Boolean           @default(false)
+  status          ProjectStatus     @default(draft)
+  version         Int               @default(1)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  deletedAt       DateTime?
+  sections        DetailSection[]
+  gallery         ProjectGallery[]
+  links           ProjectLink[]
+  metrics         ProjectMetric[]
+  revisions       ProjectRevision[]
+
+  @@index([status, featured])
+  @@index([slug])
+}
+
+model ProjectLink {
+  id        String  @id @default(uuid())
+  projectId String
+  label     String
+  url       String
+  order     Int     @default(0)
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, order])
+}
+
+model ProjectMetric {
+  id        String  @id @default(uuid())
+  projectId String
+  label     String
+  value     String
+  order     Int     @default(0)
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, order])
+}
+
+model ProjectGallery {
+  id        String  @id @default(uuid())
+  projectId String
+  src       String
+  alt       String
+  caption   String?
+  order     Int     @default(0)
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, order])
+}
+
+model DetailSection {
+  id        String        @id @default(uuid())
+  projectId String
+  heading   String
+  body      Json          @default("[]")
+  bullets   Json?
+  image     Json?
+  order     Int           @default(0)
+  snippets  CodeSnippet[]
+  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, order])
+}
+
+model CodeSnippet {
+  id        String        @id @default(uuid())
+  sectionId String
+  title     String
+  language  String
+  code      String        @db.Text
+  order     Int           @default(0)
+  section   DetailSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId, order])
+}
+
+model ProjectRevision {
+  id        String   @id @default(uuid())
+  projectId String
+  version   Int
+  actorId   String?
+  summary   String?
+  diff      Json?
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+enum ProjectStatus {
+  draft
+  published
+}

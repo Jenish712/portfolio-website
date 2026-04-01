@@ -84,3 +84,13 @@ jspm_packages/
 # DynamoDB Local files
 .dynamodb/
 node_modules
+
+/lib/generated/prisma
+
+# Playwright MCP output
+.playwright-mcp/
+
+# Uploaded files
+public/uploads/*
+!public/uploads/.gitkeep
+screenshots/
