@@ -10,6 +10,7 @@ import { Loader2 } from 'lucide-react'
 import { ArrayField } from './array-field'
 import { ImageUpload } from './image-upload'
 import { createProject, updateProject } from '@/app/actions/projects'
+import { inputClass } from '@/lib/utils/styles'
 
 const projectFormSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -142,7 +143,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
             type="text"
             {...register('title')}
             onChange={handleTitleChange}
-            className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className={inputClass}
             placeholder="My Awesome Project"
           />
           {errors.title && (
@@ -158,7 +159,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
           <input
             type="text"
             {...register('slug')}
-            className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className={inputClass}
             placeholder="my-awesome-project"
           />
           {errors.slug && (
@@ -174,7 +175,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
           <input
             type="text"
             {...register('category')}
-            className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className={inputClass}
             placeholder="Web Development"
           />
         </div>
@@ -187,7 +188,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
           <input
             type="text"
             {...register('timeline')}
-            className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className={inputClass}
             placeholder="Jan 2024 - Mar 2024"
           />
         </div>
@@ -200,7 +201,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
           <input
             type="text"
             {...register('team')}
-            className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className={inputClass}
             placeholder="Solo project"
           />
         </div>
@@ -214,7 +215,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
         <textarea
           {...register('description')}
           rows={3}
-          className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+          className={inputClass}
           placeholder="Short description of the project..."
         />
       </div>
@@ -227,7 +228,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
         <textarea
           {...register('summary')}
           rows={3}
-          className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+          className={inputClass}
           placeholder="Brief summary..."
         />
       </div>
@@ -240,7 +241,7 @@ export function ProjectForm({ initialData, mode }: ProjectFormProps) {
         <textarea
           {...register('longDescription')}
           rows={5}
-          className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+          className={inputClass}
           placeholder="Detailed description of the project..."
         />
       </div>

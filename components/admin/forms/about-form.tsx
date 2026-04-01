@@ -1,10 +1,25 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
 import toast from 'react-hot-toast'
 import { updateAbout } from '@/app/actions/about'
 import { RichTextEditor } from '@/components/admin/editors/rich-text-editor'
 import { ImageUpload } from '@/components/admin/forms/image-upload'
+import { inputClass } from '@/lib/utils/styles'
+
+// Schema for the text fields managed by react-hook-form.
+// summary and avatarUrl are managed separately via useState (RichTextEditor / ImageUpload).
+const aboutTextSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  title: z.string().min(2, 'Title must be at least 2 characters'),
+  location: z.string().optional().nullable(),
+  email: z.string().email('Must be a valid email').or(z.literal('')).optional().nullable(),
+})
+
+type AboutTextFormData = z.infer<typeof aboutTextSchema>
 
 type About = {
   id: string
@@ -22,38 +37,47 @@ interface AboutFormProps {
 
 export function AboutForm({ about }: AboutFormProps) {
   const [isPending, startTransition] = useTransition()
-  const [formData, setFormData] = useState({
-    name: about.name,
-    title: about.title,
-    summary: about.summary,
-    location: about.location || '',
-    email: about.email || '',
-    avatarUrl: about.avatarUrl || '',
+  const [summary, setSummary] = useState(about.summary)
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(about.avatarUrl)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AboutTextFormData>({
+    resolver: zodResolver(aboutTextSchema),
+    defaultValues: {
+      name: about.name,
+      title: about.title,
+      location: about.location || '',
+      email: about.email || '',
+    },
   })
 
-  function handleChange(field: keyof typeof formData, value: string | null) {
-    setFormData(prev => ({ ...prev, [field]: value || '' }))
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-
+  function onSubmit(data: AboutTextFormData) {
     startTransition(async () => {
       try {
-        const result = await updateAbout(about.id, formData)
+        const result = await updateAbout(about.id, {
+          name: data.name,
+          title: data.title,
+          summary,
+          location: data.location || null,
+          email: data.email || null,
+          avatarUrl,
+        })
         if (result?.error) {
           toast.error(result.error)
           return
         }
         toast.success('About section updated')
-      } catch (error) {
+      } catch {
         toast.error('Something went wrong')
       }
     })
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
       {/* Profile Info */}
       <div className="bg-card border border-border rounded-lg p-6">
         <h2 className="text-lg font-semibold text-foreground mb-4">Profile Information</h2>
@@ -65,10 +89,12 @@ export function AboutForm({ about }: AboutFormProps) {
             </label>
             <input
               type="text"
-              value={formData.name}
-              onChange={(e) => handleChange('name', e.target.value)}
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              {...register('name')}
+              className={inputClass}
             />
+            {errors.name && (
+              <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
+            )}
           </div>
 
           <div>
@@ -77,11 +103,13 @@ export function AboutForm({ about }: AboutFormProps) {
             </label>
             <input
               type="text"
-              value={formData.title}
-              onChange={(e) => handleChange('title', e.target.value)}
+              {...register('title')}
               placeholder="e.g., Full Stack Developer"
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
             />
+            {errors.title && (
+              <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+            )}
           </div>
 
           <div>
@@ -90,11 +118,13 @@ export function AboutForm({ about }: AboutFormProps) {
             </label>
             <input
               type="text"
-              value={formData.location}
-              onChange={(e) => handleChange('location', e.target.value)}
+              {...register('location')}
               placeholder="e.g., San Francisco, CA"
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
             />
+            {errors.location && (
+              <p className="mt-1 text-sm text-red-600">{errors.location.message}</p>
+            )}
           </div>
 
           <div>
@@ -103,18 +133,20 @@ export function AboutForm({ about }: AboutFormProps) {
             </label>
             <input
               type="email"
-              value={formData.email}
-              onChange={(e) => handleChange('email', e.target.value)}
+              {...register('email')}
               placeholder="contact@example.com"
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
             />
+            {errors.email && (
+              <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+            )}
           </div>
         </div>
 
         <div className="mt-6">
           <ImageUpload
-            value={formData.avatarUrl || undefined}
-            onChange={(url) => handleChange('avatarUrl', url)}
+            value={avatarUrl || undefined}
+            onChange={(url) => setAvatarUrl(url)}
             label="Profile Photo"
           />
         </div>
@@ -128,8 +160,8 @@ export function AboutForm({ about }: AboutFormProps) {
         </p>
 
         <RichTextEditor
-          content={formData.summary}
-          onChange={(html) => handleChange('summary', html)}
+          content={summary}
+          onChange={(html) => setSummary(html)}
         />
       </div>
 

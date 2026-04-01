@@ -1,9 +1,18 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import toast from 'react-hot-toast'
 import { createExperience, updateExperience } from '@/app/actions/experience'
 import { ArrayField } from './array-field'
+import { z } from 'zod'
+import { experienceSchema, type ExperienceFormData } from '@/lib/validations/experience'
+import { inputClass } from '@/lib/utils/styles'
+
+// Use the zod input type so react-hook-form resolver types align correctly
+// (bullets and order have .default() so they're optional in the input type)
+type ExperienceFormInput = z.input<typeof experienceSchema>
 
 type Experience = {
   id: string
@@ -21,42 +30,53 @@ interface ExperienceFormProps {
 
 export function ExperienceForm({ experience }: ExperienceFormProps) {
   const [isPending, startTransition] = useTransition()
-  const [formData, setFormData] = useState({
-    role: experience?.role || '',
-    org: experience?.org || '',
-    location: experience?.location || '',
-    period: experience?.period || '',
-    bullets: experience?.bullets || [],
-    order: experience?.order || 0,
+  const [bullets, setBullets] = useState<string[]>(experience?.bullets || [])
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ExperienceFormInput>({
+    resolver: zodResolver(experienceSchema),
+    defaultValues: {
+      role: experience?.role || '',
+      org: experience?.org || '',
+      location: experience?.location || '',
+      period: experience?.period || '',
+      bullets: experience?.bullets || [],
+      order: experience?.order || 0,
+    },
   })
 
-  function handleChange(field: keyof typeof formData, value: string | string[] | number) {
-    setFormData(prev => ({ ...prev, [field]: value }))
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-
+  function onSubmit(data: ExperienceFormInput) {
     startTransition(async () => {
       try {
+        const payload: ExperienceFormData = {
+          role: data.role,
+          org: data.org,
+          location: data.location ?? null,
+          period: data.period,
+          bullets,
+          order: data.order ?? 0,
+        }
         if (experience) {
-          const result = await updateExperience(experience.id, formData)
+          const result = await updateExperience(experience.id, payload)
           if (result?.error) {
             toast.error(result.error)
             return
           }
         } else {
-          await createExperience(formData)
+          await createExperience(payload)
         }
         toast.success(experience ? 'Experience updated' : 'Experience created')
-      } catch (error) {
+      } catch {
         toast.error('Something went wrong')
       }
     })
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="bg-card border border-border rounded-lg p-6">
         <h2 className="text-lg font-semibold text-foreground mb-4">Experience Details</h2>
 
@@ -66,11 +86,13 @@ export function ExperienceForm({ experience }: ExperienceFormProps) {
               Role / Title *
             </label>
             <input
-              value={formData.role}
-              onChange={(e) => handleChange('role', e.target.value)}
+              {...register('role')}
               placeholder="e.g., Senior Software Engineer"
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
             />
+            {errors.role && (
+              <p className="mt-1 text-sm text-red-600">{errors.role.message}</p>
+            )}
           </div>
 
           <div>
@@ -78,11 +100,13 @@ export function ExperienceForm({ experience }: ExperienceFormProps) {
               Organization *
             </label>
             <input
-              value={formData.org}
-              onChange={(e) => handleChange('org', e.target.value)}
+              {...register('org')}
               placeholder="e.g., Tech Company Inc."
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
             />
+            {errors.org && (
+              <p className="mt-1 text-sm text-red-600">{errors.org.message}</p>
+            )}
           </div>
 
           <div>
@@ -90,11 +114,13 @@ export function ExperienceForm({ experience }: ExperienceFormProps) {
               Location
             </label>
             <input
-              value={formData.location}
-              onChange={(e) => handleChange('location', e.target.value)}
+              {...register('location')}
               placeholder="e.g., San Francisco, CA"
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
             />
+            {errors.location && (
+              <p className="mt-1 text-sm text-red-600">{errors.location.message}</p>
+            )}
           </div>
 
           <div>
@@ -102,19 +128,21 @@ export function ExperienceForm({ experience }: ExperienceFormProps) {
               Period *
             </label>
             <input
-              value={formData.period}
-              onChange={(e) => handleChange('period', e.target.value)}
+              {...register('period')}
               placeholder="e.g., Jan 2023 - Present"
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
             />
+            {errors.period && (
+              <p className="mt-1 text-sm text-red-600">{errors.period.message}</p>
+            )}
           </div>
         </div>
 
         <div className="mt-6">
           <ArrayField
             label="Responsibilities & Achievements"
-            values={formData.bullets}
-            onChange={(v) => handleChange('bullets', v)}
+            values={bullets}
+            onChange={setBullets}
             placeholder="Describe a responsibility or achievement"
           />
         </div>

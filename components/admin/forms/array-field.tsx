@@ -1,6 +1,7 @@
 'use client'
 
 import { Plus, X } from 'lucide-react'
+import { inputClassFlex } from '@/lib/utils/styles'
 
 interface ArrayFieldProps {
   label: string
@@ -35,7 +36,7 @@ export function ArrayField({ label, values, onChange, placeholder }: ArrayFieldP
               value={item}
               onChange={(e) => updateItem(index, e.target.value)}
               placeholder={placeholder || 'Enter item'}
-              className="flex-1 px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClassFlex}
             />
             <button
               type="button"

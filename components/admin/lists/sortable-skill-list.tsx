@@ -22,6 +22,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { GripVertical, Pencil, Trash2, Plus, Check, X } from 'lucide-react'
 import { createSkill, updateSkill, deleteSkill, reorderSkills } from '@/app/actions/skills'
 import { DeleteDialog } from '@/components/admin/ui/delete-dialog'
+import { inputClass, inputClassFlex } from '@/lib/utils/styles'
 
 type Skill = {
   id: string
@@ -155,7 +156,7 @@ function SkillEditor({ skill, onSave, onCancel }: SkillEditorProps) {
             value={group}
             onChange={(e) => setGroup(e.target.value)}
             placeholder="e.g., Frontend, Backend, DevOps"
-            className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className={inputClass}
           />
         </div>
 
@@ -171,7 +172,7 @@ function SkillEditor({ skill, onSave, onCancel }: SkillEditorProps) {
                   value={item}
                   onChange={(e) => updateItem(index, e.target.value)}
                   placeholder="Enter skill"
-                  className="flex-1 px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className={inputClassFlex}
                 />
                 <button
                   type="button"
