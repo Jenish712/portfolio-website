@@ -45,6 +45,7 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        'primary-glow': 'rgba(139, 92, 246, 0.25)',
         chart: {
           "1": "hsl(var(--chart-1))",
           "2": "hsl(var(--chart-2))",
@@ -57,6 +58,13 @@ const config: Config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      fontFamily: {
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
+      },
+      boxShadow: {
+        'glow-primary': '0 0 20px rgba(139, 92, 246, 0.25)',
+        'glow-primary-lg': '0 0 40px rgba(139, 92, 246, 0.35)',
       },
     },
   },
