@@ -17,19 +17,23 @@ export function HeroSection({ data }: HeroSectionProps) {
   }
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="relative py-16 md:py-24">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(var(--primary)/0.08)_0%,_transparent_70%)] pointer-events-none" />
       <div className="container mx-auto px-4">
         <div className="max-w-3xl">
+          <p className="font-mono text-primary text-sm mb-3 opacity-80">
+            // embedded software developer
+          </p>
           <KineticHeading
             text={data.name}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold font-mono mb-4"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold font-mono mb-4 text-foreground"
           />
           <p className="text-xl md:text-2xl text-muted-foreground mb-4">
             {data.title}
           </p>
           {data.location && (
             <p className="text-sm text-muted-foreground mb-6">
-              📍 {data.location}
+              {data.location}
             </p>
           )}
           <p className="text-lg text-foreground/90 leading-relaxed">
