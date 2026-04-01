@@ -24,10 +24,10 @@ export function NavLinks({ links }: NavLinksProps) {
             href={link.href}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'font-mono link-hover',
+              'font-mono transition-colors',
               isActive
-                ? 'text-primary underline underline-offset-4'
-                : 'hover:underline hover:underline-offset-4'
+                ? 'text-primary underline underline-offset-4 decoration-primary'
+                : 'text-muted-foreground hover:text-primary hover:underline hover:underline-offset-4'
             )}
           >
             {link.label}

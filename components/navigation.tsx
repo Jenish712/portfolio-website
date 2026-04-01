@@ -2,17 +2,17 @@ import { ThemeToggle } from './theme-toggle'
 import { NavLinks } from './nav-links'
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/', label: './home' },
+  { href: '/projects', label: './projects' },
+  { href: '/about', label: './about' },
+  { href: '/contact', label: './contact' },
 ]
 
 export function Navigation() {
   return (
     <nav
       aria-label="Main navigation"
-      className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+      className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md"
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
