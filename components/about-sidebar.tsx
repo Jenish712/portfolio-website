@@ -57,7 +57,7 @@ export function AboutSidebar({ sections }: AboutSidebarProps) {
               className={`block w-full text-left px-4 py-2 rounded-md transition-colors font-mono text-sm ${
                 activeSection === id
                   ? 'font-bold text-primary bg-primary/10'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                  : 'text-muted-foreground hover:text-primary'
               }`}
               aria-current={activeSection === id ? 'location' : undefined}
             >

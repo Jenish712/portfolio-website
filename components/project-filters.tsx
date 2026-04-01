@@ -36,7 +36,7 @@ export function ProjectFilters({ projects, categories }: ProjectFiltersProps) {
               'px-4 py-2 rounded-full font-mono text-sm chip-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
               activeCategory === null
                 ? 'bg-primary text-primary-foreground font-semibold'
-                : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                : 'border border-border text-muted-foreground hover:border-primary hover:text-primary'
             )}
           >
             All
@@ -50,7 +50,7 @@ export function ProjectFilters({ projects, categories }: ProjectFiltersProps) {
                 'px-4 py-2 rounded-full font-mono text-sm chip-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
                 activeCategory === category
                   ? 'bg-primary text-primary-foreground font-semibold'
-                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                  : 'border border-border text-muted-foreground hover:border-primary hover:text-primary'
               )}
             >
               {category}

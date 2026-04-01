@@ -30,7 +30,7 @@ export async function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={cn("p-2 rounded-md hover:bg-accent icon-hover")}
+                  className={cn("p-2 rounded-md text-muted-foreground hover:text-primary transition-colors")}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>

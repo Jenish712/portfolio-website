@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="mb-8 space-y-4">
-          <div className="flex items-center gap-2 text-sm text-gray-400">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground font-mono">
             <Link href="/projects" className="hover:text-primary transition-colors">
               Projects
             </Link>
@@ -77,10 +77,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <span>{project.title}</span>
           </div>
 
-          <h1 className="text-4xl font-bold">{project.title}</h1>
+          <h1 className="text-4xl font-bold text-foreground">{project.title}</h1>
 
           {project.category && (
-            <p className="text-lg text-gray-400">{project.category}</p>
+            <p className="text-lg text-muted-foreground font-mono">{project.category}</p>
           )}
 
           {/* Tags */}
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 text-xs bg-gray-800 text-gray-300 rounded-full"
+                  className="font-mono text-xs text-primary border border-primary/30 px-2 py-0.5 rounded"
                 >
                   {tag}
                 </span>
@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Description */}
         {(project.description || project.longDescription) && (
           <section className="mb-8 prose prose-invert max-w-none">
-            <p className="text-lg text-gray-300 leading-relaxed">
+            <p className="text-lg text-foreground leading-relaxed">
               {project.longDescription || project.description}
             </p>
           </section>
@@ -110,12 +110,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Tech Stack */}
         {techStack.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-2xl font-semibold mb-4">Tech Stack</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">Tech Stack</h2>
             <div className="flex flex-wrap gap-2">
               {techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-4 py-2 bg-primary/10 text-primary rounded-lg border border-primary/30 font-mono text-sm"
+                  className="font-mono text-xs bg-secondary border border-border text-accent px-2 py-1 rounded"
                 >
                   {tech}
                 </span>
@@ -127,12 +127,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Metrics */}
         {project.metrics.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-2xl font-semibold mb-4">Key Metrics</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">Key Metrics</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {project.metrics.map((metric) => (
-                <div key={metric.id} className="p-4 bg-gray-900 rounded-lg border border-gray-800">
+                <div key={metric.id} className="p-4 bg-secondary rounded-lg border border-border">
                   <div className="text-2xl font-bold text-primary">{metric.value}</div>
-                  <div className="text-sm text-gray-400">{metric.label}</div>
+                  <div className="text-sm text-muted-foreground font-mono">{metric.label}</div>
                 </div>
               ))}
             </div>
@@ -149,7 +149,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 bg-primary text-black font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+                  className="px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors"
                 >
                   {link.label}
                 </a>
@@ -161,7 +161,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Gallery */}
         {project.gallery.length > 0 && (
           <section className="mb-12">
-            <h2 className="text-2xl font-semibold mb-6">Gallery</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-6">Gallery</h2>
             <ProjectGallery images={project.gallery} />
           </section>
         )}
@@ -171,13 +171,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="space-y-12">
             {sectionsWithHighlightedCode.map((section) => (
               <section key={section.id} className="space-y-6">
-                <h2 className="text-2xl font-semibold">{section.heading}</h2>
+                <h2 className="text-2xl font-semibold text-foreground">{section.heading}</h2>
 
                 {/* Section body */}
                 {Array.isArray(section.body) && section.body.length > 0 && (
                   <div className="prose prose-invert max-w-none">
                     {(section.body as string[]).map((paragraph, idx) => (
-                      <p key={idx} className="text-gray-300 leading-relaxed mb-4">
+                      <p key={idx} className="text-foreground leading-relaxed mb-4">
                         {paragraph}
                       </p>
                     ))}
@@ -186,7 +186,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                 {/* Section bullets */}
                 {section.bullets && Array.isArray(section.bullets) && (section.bullets as any[]).length > 0 && (
-                  <ul className="space-y-2 list-disc list-inside text-gray-300">
+                  <ul className="space-y-2 list-disc list-inside text-foreground">
                     {(section.bullets as string[]).map((bullet, idx) => (
                       <li key={idx}>{bullet}</li>
                     ))}
@@ -208,7 +208,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                 {/* Section image */}
                 {section.image && typeof section.image === 'object' && 'src' in section.image && (
-                  <div className="relative aspect-video rounded-lg overflow-hidden bg-gray-900 border border-gray-800">
+                  <div className="relative aspect-video rounded-lg overflow-hidden bg-secondary border border-border">
                     <Image
                       src={(section.image as any).src}
                       alt={(section.image as any).alt || section.heading}
@@ -224,7 +224,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         )}
 
         {/* Timeline and Team (if provided) */}
-        <footer className="mt-12 pt-8 border-t border-gray-800 flex flex-wrap gap-8 text-sm text-gray-400">
+        <footer className="mt-12 pt-8 border-t border-border flex flex-wrap gap-8 text-sm text-muted-foreground font-mono">
           {project.timeline && (
             <div>
               <span className="font-semibold">Timeline:</span> {project.timeline}
